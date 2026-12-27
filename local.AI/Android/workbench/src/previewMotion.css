@@ -1,0 +1,71 @@
+/* A transparent modal lets the actual grid show through on a pull. Only
+   the photograph and the dimming layer move, never the page underneath. */
+html[data-theme] dialog.lai-media-dialog.lai-preview[open],
+html[data-theme] dialog.lai-media-dialog.lai-preview[open]::backdrop {
+  background: transparent; box-shadow: none; transition: none; transform: none; opacity: 1;
+}
+dialog.lai-preview.is-closing { pointer-events: none; }
+.lai-preview .lai-media-shell { isolation: isolate; }
+.preview-curtain {
+  position: absolute; inset: 0; z-index: -1;
+  background: var(--lai-media-surface); opacity: var(--reveal,1);
+}
+.lai-preview[data-immersive=true] .preview-curtain { background: black; }
+dialog.lai-preview.lai-media-dialog :is(.lai-preview-bed,.lai-preview-frame) { background: transparent; }
+dialog.lai-preview:is([data-pulling],[data-flying]) .lai-preview-bed { overflow: visible; z-index: 2; }
+dialog.lai-preview[data-pulling]:not([data-flying]) .is-zoomed .lai-preview-frame { overflow: clip; }
+dialog.lai-preview[data-pulling][data-immersive=false] :is(.lai-media-header,.lai-preview-footer,.input-filmstrip,.preview-generation,.lai-preview-arrow) {
+  opacity: var(--reveal,1); transition: none;
+}
+.lai-icon-hint {
+  position: fixed; z-index: 10000; width: max-content; max-width: calc(100vw - 16px);
+  box-sizing: border-box; padding: 6px 10px; border-radius: 8px; pointer-events: none;
+  background: #171b23f5; color: #fff; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere;
+  box-shadow: 0 2px 8px #0003;
+}
+[data-icon-hint] { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+dialog.lai-preview .preview-meta .preview-branch:hover {
+  background: color-mix(in srgb, var(--text) 15%, var(--lai-media-surface));
+}
+dialog.lai-preview :is(.preview-trash,.preview-download,.preview-snapshot,.preview-branch) {
+  display: grid; place-items: center; min-width: 42px; min-height: 42px; padding: 0; color: var(--text);
+  border: 0; background: transparent; border-radius: 50%;
+}
+.lai-preview .preview-meta .preview-generation { padding: 0; gap: 2px; }
+.lai-preview .preview-meta .preview-generation .lai-media-primary { border-radius: 24px; font-size: 13px; min-width: 68px; min-height: 36px; padding: 4px 10px; }
+dialog.lai-preview .lai-preview-arrow { border: 0; border-radius: 50%; background: #171a20a1; }
+dialog.lai-preview .preview-meta { border: none; flex-wrap: nowrap; justify-content: flex-start; gap: 2px; padding-inline: 10px; }
+.preview-dimensions { margin-right: auto; min-width: 0; color: var(--muted); font-size: 12px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.preview-meta:has(.preview-generation) .preview-dimensions {
+  flex: 1 1 auto; font-size: 11px; text-align: center; white-space: normal; text-wrap: balance; line-height: 1.35;
+}
+.preview-meta:has(.preview-generation) .preview-generation { flex: 0 0 auto; }
+.preview-generation-status {
+  position: absolute; z-index: 1; top: 62px; align-self: center; max-width: calc(100% - 56px);
+  background: #111216c2; color: #fff; border-radius: 12px; padding: 5px 10px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; pointer-events: none;
+}
+.lai-preview:is([data-pulling],[data-flying]) .preview-generation-status { visibility: hidden; }
+@media (max-width: 520px) {
+  .lai-preview .preview-meta .preview-generation .lai-media-primary { min-width: 52px; max-width: 78px; text-wrap: balance; }
+}
+.preview-meta .lai-preview-loading:empty { display: none; }
+.preview-meta .preview-input-tools .input-options { width: 42px; font-size: 0; padding: 0; gap: 0; border: 0; background: none; }
+.preview-meta .preview-input-tools .input-options svg { display: block; }
+.preview-meta .preview-participation { font-size: 0; gap: 0; }
+.preview-meta .preview-input-tools { flex: none; gap: 0; }
+.preview-meta .preview-primary { font-size: 11px; padding: 2px 4px; }
+.lai-preview .input-filmstrip { margin-bottom: calc(28px + env(safe-area-inset-bottom,0px)); transition-property: height,padding-block,opacity,visibility,margin-bottom; }
+.lai-preview[data-immersive=true] .input-filmstrip { margin-bottom: 0; }
+dialog.lai-preview .preview-trash svg { pointer-events: none; }
+.lai-preview .preview-meta > .lai-android-compare-button { order: 3; }
+.lai-preview .preview-meta .preview-generation { min-width: 70px; justify-content: end; }
+.lai-preview .preview-meta .preview-generation .lai-media-primary { white-space: nowrap; padding-inline: 6px; }
+.lai-preview .preview-light { pointer-events: none; color: transparent; }
+@media (max-width: 430px) {
+  dialog.lai-preview .preview-meta { padding-inline: 4px; gap: 0; }
+}
+@media (max-width: 390px) {
+  .preview-meta .preview-input-tools .preview-primary { display: none; }
+  dialog.lai-preview :is(.preview-trash,.preview-download,.preview-snapshot,.preview-branch) { min-width: 36px; }
+}

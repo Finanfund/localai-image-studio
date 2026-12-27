@@ -1,0 +1,25 @@
+LocalAI Community Android 1.15.8
+
+Native release runtime dependencies resolved by Gradle (including transitives).
+The following libraries are licensed under Apache License 2.0, reproduced
+in Apache-2.0.txt. Original copyrights belong to the respective authors:
+the Android Open Source Project and AndroidX contributors (AndroidX),
+JetBrains and Kotlin contributors (Kotlin standard library and annotations).
+
+androidx.annotation:annotation-experimental:1.4.1
+androidx.annotation:annotation-jvm:1.8.1
+androidx.annotation:annotation:1.8.1
+androidx.arch.core:core-common:2.0.0
+androidx.collection:collection:1.0.0
+androidx.core:core:1.1.0
+androidx.lifecycle:lifecycle-common:2.0.0
+androidx.lifecycle:lifecycle-runtime:2.0.0
+androidx.versionedparcelable:versionedparcelable:1.1.0
+androidx.webkit:webkit:1.12.1
+org.jetbrains.kotlin:kotlin-stdlib-common:1.7.10
+org.jetbrains.kotlin:kotlin-stdlib:1.7.10
+org.jetbrains:annotations:13.0
+
+AndroidX: https://android.googlesource.com/platform/frameworks/support/
+Kotlin: https://github.com/JetBrains/kotlin
+JetBrains annotations: https://github.com/JetBrains/java-annotations

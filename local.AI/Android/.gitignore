@@ -1,0 +1,11 @@
+/.gradle/
+/.toolchain/
+/app/build/
+/build/
+/dist/
+/local.properties
+*.apk
+*.jks
+*.keystore
+*.p12
+*.pass

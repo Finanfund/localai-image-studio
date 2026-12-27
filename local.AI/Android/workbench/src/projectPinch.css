@@ -1,0 +1,55 @@
+.lg-pinch {
+  position: fixed;
+  z-index: 1;
+  overflow: clip;
+  contain: strict;
+  pointer-events: none;
+  background: var(--studio-background);
+}
+.lg-pinch > .lai-gallery.lg-pinch-layer[data-density] {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 0;
+  min-height: 0;
+  will-change: transform;
+}
+.lg-pinch .lg-pinch-card {
+  position: absolute;
+  inset: 0 auto auto 0;
+  overflow: clip;
+  background: var(--studio-background);
+  box-shadow: inset 0 -1px var(--lg-rule);
+  will-change: transform;
+}
+.lg-pinch .lg-pinch-scene[data-density] .lg-version {
+  position: static;
+  width: 100%;
+  max-width: none;
+  container-type: normal;
+  border: 0;
+}
+.lg-pinch-scene .lg-version-info { transform-origin: left center; }
+.lg-pinch .lg-pinch-scene[data-density] :is(.lg-photos,.lg-media-strip,.lg-version-media) {
+  display: contents;
+}
+.lg-pinch .lg-pinch-scene[data-density] .lg-photos .lg-tile {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform-origin: 0 0;
+  background: var(--studio-inset);
+}
+.lg-pinch .lg-pinch-layer[data-density] .lg-version { content-visibility: visible; }
+.lg-pinch :is(.lg-picture,.lg-cover) canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+  background: var(--studio-inset);
+}
+.lg-pinch .lg-cover canvas { object-fit: cover; }
+.lg-pinch .lg-pinch-scene[data-project-layouts] .lg-picture { overflow: hidden; }
+.lg-pinch .lg-pinch-scene[data-project-layouts] .lg-picture canvas {
+  /* The canvas transform accounts for the live image ratio and crop. */
+  object-fit: fill;
+}

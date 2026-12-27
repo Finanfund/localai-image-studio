@@ -1,0 +1,17 @@
+.branch-mode, .branch-mode > span { display:flex; align-items:center; gap:6px; min-width:0; }
+html[data-theme] .branch-mode { justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:14px; margin:6px 0; }
+.branch-mode > span svg { color:var(--accent); }
+html[data-theme] .branch-mode select {
+  font:inherit; width:auto; max-width:100%; min-height:40px; padding:6px 8px;
+  background:var(--field); color:var(--text); border:1px solid var(--line); border-radius:10px;
+}
+.branch-settings { padding:6px 0 10px; border-bottom:1px solid var(--line); }
+.branch-settings p { margin:0; color:var(--muted); font-size:13px; }
+html[data-theme] .project-list-button[data-branch] > svg:first-child { color:var(--accent); display:block; flex:none; }
+[data-branch-pinch]::after {
+  content:"继续捏合查看分支图"; position:fixed; top:22%; left:50%; transform:translateX(-50%);
+  opacity:var(--branch-progress);
+  z-index:100; padding:10px 16px; color:var(--text); border:1px solid var(--accent);
+  background:var(--surface); border-radius:24px; pointer-events:none; white-space:nowrap;
+}
+[data-branch-pinch="ready"]::after { content:"松开查看分支图"; background:var(--accent); color:white; }

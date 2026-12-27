@@ -1,0 +1,13 @@
+{
+  "name": "local-ai-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node desktop/build.mjs --publish",
+    "build:check": "node desktop/build.mjs",
+    "build:classic": "vite build --emptyOutDir false"
+  },
+  "dependencies": { "lucide-react": "^0.468.0", "react": "^19.0.0", "react-dom": "^19.0.0" },
+  "devDependencies": { "vite": "^7.0.0" }
+}

@@ -1,0 +1,37 @@
+/input/
+/output/
+/state/
+/local.AI.apk
+/Local AI v*.apk
+
+# Workstation state, credentials and packaging intermediates
+*.apk
+*.apk.*.tmp
+*.aab
+*.apks
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.key
+*.pem
+.env
+.env.*
+*.sqlite*
+*.db
+*.db-*
+*.log
+*.pyc
+__pycache__/
+.pytest_cache/
+.idea/
+.vscode/
+node_modules/
+.venv/
+build/
+dist/
+local.properties
+*.dpapi
+*.crt
+*.pfx
+*.ppk

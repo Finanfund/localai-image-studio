@@ -1,0 +1,21 @@
+.lai-preview .preview-meta :is(.picker-toggle, .picker-confirm) {
+  flex: none;
+  min-height: 38px;
+  min-width: 58px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+  white-space: nowrap;
+}
+.lai-preview .preview-meta :is(.picker-toggle[aria-pressed=true], .picker-confirm) {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.lai-preview .preview-meta :is(.picker-toggle, .picker-confirm):disabled { opacity: .5; }
+.album-grid .album-add.album-enlarge { bottom: 2px; left: 2px; right: auto; }
+.album-grid:is([data-columns="7"], [data-columns="8"]) .album-enlarge { width: 20px; height: 20px; }
+.album-grid:is([data-columns="7"], [data-columns="8"]) .album-enlarge svg { width: 12px; }

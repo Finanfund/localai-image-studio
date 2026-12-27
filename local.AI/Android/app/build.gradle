@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+}
+
+def workbenchAssets = rootProject.layout.buildDirectory.dir('generated/workbenchAssets')
+def webRoot = rootProject.file('../Web')
+def workbenchScript = rootProject.file('scripts/Build-Workbench.ps1')
+
+def buildWorkbench = tasks.register('buildWorkbench', Exec) {
+    description = 'Builds the APK workbench assets from the Android source overlay.'
+    inputs.file(workbenchScript)
+    inputs.file(rootProject.file('scripts/touch-hover.mjs'))
+    inputs.files(fileTree(webRoot) {
+        include 'index.html', 'package.json', 'package-lock.json', 'vite.config.js', 'src/**', 'public/**'
+    })
+    inputs.dir(rootProject.file('workbench/src'))
+    inputs.files(fileTree(rootProject.file('../../ComfyUI/app/custom_nodes/LocalAI-CreativeTools/web')) {
+        include 'mask_editor_utils.js', 'mask_pixels.js', 'mask_worker.js', 'vendor/*.js'
+    })
+    outputs.dir(workbenchAssets)
+    commandLine 'powershell.exe', '-NoLogo', '-NoProfile', '-ExecutionPolicy', 'Bypass',
+            '-File', workbenchScript.absolutePath,
+            '-OutputDirectory', workbenchAssets.get().dir('workbench').asFile.absolutePath
+}
+
+android {
+    namespace 'app.localai.android'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'app.localai.android.community'
+        minSdk 26
+        targetSdk 36
+        versionCode 81
+        versionName '1.15.8'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    sourceSets.main.assets.srcDir(workbenchAssets)
+    sourceSets.main.assets.srcDir(rootProject.file('licenses'))
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.named('preBuild').configure {
+    dependsOn(buildWorkbench)
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

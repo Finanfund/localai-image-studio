@@ -1,0 +1,188 @@
+body { overflow-x: clip; }
+
+html { scrollbar-gutter: stable; }
+html:has(dialog:modal) { overflow: hidden; }
+
+@media (max-width: 880px) and (prefers-reduced-motion: no-preference) {
+  /* Keep inactive pages laid out so a drag doesn't rebuild both galleries
+     and wake their ResizeObservers. Fixed positioning excludes them from
+     document scrolling. During review there is no active workspace page. */
+  .android-workspace:not([hidden]):has(> [data-workspace-page]:not([hidden]))
+    > [data-workspace-page][hidden]:not([data-incoming]) {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: -200%;
+    width: 100%;
+    overflow: clip;
+    overflow-anchor: none;
+    will-change: auto;
+  }
+}
+
+.lg-project-expansion { display: grid; grid-template-rows: 1fr; }
+.lg-project-expansion[data-expanded="false"] { grid-template-rows: 0fr; visibility: hidden; }
+.lg-project-expansion-clip { min-height: 0; overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --motion-standard: cubic-bezier(.2, 0, 0, 1);
+    --motion-enter: cubic-bezier(.18,.82,.2,1);
+    --motion-exit: cubic-bezier(.3, 0, 1, 1);
+    --motion-short: 150ms;
+    --motion-medium: 200ms;
+    --motion-long: 215ms;
+  }
+
+  [data-workspace-page] { --workspace-entry-distance: 24px; }
+  [data-workspace-swipe="next"] { --workspace-slide: var(--workspace-entry-distance); }
+  [data-workspace-swipe="previous"] { --workspace-slide: calc(-1 * var(--workspace-entry-distance)); }
+  [data-gallery-detail-motion="next"] { --workspace-slide: 24px; }
+  [data-gallery-detail-motion="previous"] { --workspace-slide: -24px; }
+  :is([data-workspace-swipe="next"], [data-workspace-swipe="previous"],
+      [data-gallery-detail-motion="next"], [data-gallery-detail-motion="previous"]) {
+    animation: workspace-enter var(--motion-long) var(--motion-enter);
+  }
+
+  @keyframes workspace-enter {
+    from { opacity: .85; translate: var(--workspace-slide) 0; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  .lg-project-expansion {
+    transition: grid-template-rows var(--motion-medium) var(--motion-standard),
+      visibility var(--motion-medium);
+  }
+
+  .lg-project-expansion-clip { transition: opacity var(--motion-short) var(--motion-enter); }
+  .lg-project-expansion[data-expanded="false"] > .lg-project-expansion-clip { opacity: 0; }
+  .lg-project-caret { transition: transform var(--motion-medium) var(--motion-standard); }
+
+  .pm-fold {
+    transition: grid-template-rows var(--motion-medium) var(--motion-standard),
+      visibility var(--motion-medium);
+  }
+  .pm-fold-clip { transition: opacity var(--motion-short) var(--motion-enter); }
+  .pm-fold[data-expanded="false"] > .pm-fold-clip { opacity: 0; }
+
+  /* Keep the surrounding cards attached to a folding panel on both legs.
+     Older WebViews retain the native hidden/details behavior. */
+  @supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+    .reference-panel .reference-list[data-foldable] {
+      interpolate-size: allow-keywords;
+      height: auto;
+      overflow: clip;
+      transition: height 200ms var(--motion-standard), opacity 135ms ease,
+        padding-bottom 200ms var(--motion-standard), margin-bottom 200ms var(--motion-standard),
+        display 200ms allow-discrete;
+    }
+    .reference-panel .reference-list[hidden] {
+      height: 0;
+      opacity: 0;
+      padding-bottom: 0;
+      margin-bottom: 0;
+      pointer-events: none;
+    }
+    @starting-style {
+      html:not([data-paging]) .reference-panel .reference-list[data-foldable]:not([hidden]) {
+        height: 0;
+        opacity: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+      }
+    }
+    .pm-preview::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      height: 0;
+      transition: height 180ms var(--motion-standard), content-visibility 180ms allow-discrete;
+    }
+    .pm-preview[open]::details-content { height: auto; }
+  }
+
+  [data-android-back-target] {
+    transform-origin: top center;
+    transition: transform var(--motion-medium) var(--motion-standard);
+  }
+
+  [data-android-back-target][data-android-back-preview] {
+    transform: translateX(var(--android-back-x)) scale(var(--android-back-scale));
+    transition: none;
+  }
+
+  dialog:is(.parameter-sheet, .app-settings, .new-project, .lai-media-dialog, .media-library-dialog) {
+    opacity: 0;
+    transform: translateY(var(--sheet-shift, 10px));
+    transition: opacity var(--motion-short) var(--motion-exit), transform var(--motion-short) var(--motion-exit);
+    transition: opacity var(--motion-short) var(--motion-exit), transform var(--motion-short) var(--motion-exit),
+      overlay var(--motion-short) allow-discrete, display var(--motion-short) allow-discrete;
+  }
+
+  dialog:is(.parameter-sheet, .app-settings, .new-project, .lai-media-dialog, .media-library-dialog)::backdrop {
+    opacity: 0;
+    transition: opacity var(--motion-short) var(--motion-exit);
+    transition: opacity var(--motion-short) var(--motion-exit),
+      overlay var(--motion-short) allow-discrete, display var(--motion-short) allow-discrete;
+  }
+
+  dialog:is(.parameter-sheet, .app-settings, .new-project, .lai-media-dialog, .media-library-dialog):not([open]),
+  dialog:is(.parameter-sheet, .app-settings, .new-project, .lai-media-dialog, .media-library-dialog):not([open])::backdrop {
+    pointer-events: none;
+  }
+
+  dialog:is(.parameter-sheet, .app-settings, .new-project, .lai-media-dialog, .media-library-dialog)[open]:not(.is-closing),
+  dialog:is(.parameter-sheet, .app-settings, .new-project, .lai-media-dialog, .media-library-dialog)[open]:not(.is-closing)::backdrop {
+    opacity: 1;
+    transition-duration: var(--motion-medium);
+    transition-timing-function: var(--motion-enter);
+  }
+
+  dialog:is(.parameter-sheet, .app-settings, .new-project, .lai-media-dialog, .media-library-dialog)[open]:not(.is-closing) {
+    transform: none;
+  }
+
+  @starting-style {
+    dialog:is(.parameter-sheet, .app-settings, .new-project, .lai-media-dialog, .media-library-dialog)[open]:not(.is-closing) {
+      opacity: 0;
+      transform: translateY(var(--sheet-shift, 10px));
+    }
+
+    dialog:is(.parameter-sheet, .app-settings, .new-project, .lai-media-dialog, .media-library-dialog)[open]:not(.is-closing)::backdrop {
+      opacity: 0;
+    }
+  }
+
+  dialog.lai-media-dialog::backdrop { backdrop-filter: none; }
+  :is(.parameter-sheet,.app-settings:not(.app-login)) { --sheet-shift: 34px; }
+  dialog.is-closing:not(.lai-preview) { pointer-events: none; }
+  dialog.app-settings:is(.home-layout-editor,.recycle-bin) { --sheet-shift: 14px; }
+  .pm-info {
+    animation: small-reveal 160ms var(--motion-enter);
+  }
+  @keyframes small-reveal {
+    from { opacity: .5; transform: translateY(5px); }
+    to { opacity: 1; transform: none; }
+  }
+  .pm-chip:not(.pm-floating), .mode-switch button, .route-status, .save-state {
+    transition: background-color 140ms, color 140ms, border-color 140ms;
+  }
+  .mobile-dock > button, .settings-button, .project-new {
+    transition: transform 140ms var(--motion-standard), background-color 140ms;
+  }
+  .mobile-dock button:enabled:active { transform: scale(.985); }
+  .settings-button:enabled:active, .project-new:enabled:active { transform: scale(.93); }
+
+  .lai-preview.is-closing { pointer-events: none; }
+
+  .lai-preview-frame[data-image-motion] {
+    animation: preview-image-in var(--motion-short) var(--motion-enter);
+  }
+
+  .lai-preview-frame[data-image-motion="next"] { --preview-image-slide: 16px; }
+  .lai-preview-frame[data-image-motion="previous"] { --preview-image-slide: -16px; }
+
+  @keyframes preview-image-in {
+    from { opacity: .6; translate: var(--preview-image-slide); }
+    to { opacity: 1; translate: 0; }
+  }
+}

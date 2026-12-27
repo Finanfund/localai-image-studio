@@ -1,0 +1,13 @@
+node_modules/
+.deps/
+dist/
+__pycache__/
+*.sqlite*
+*.key
+*.log
+*.pem
+*.pfx
+*.dpapi
+.venv/
+photos/
+*.password

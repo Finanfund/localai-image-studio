@@ -1,0 +1,72 @@
+.settings-column { display: contents; }
+.settings-page :is(form,.settings-column) > .settings-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 12px 0 6px;
+  border-top: 1px solid var(--line);
+}
+.settings-page > form > .settings-group:first-child,
+.settings-column:first-child > .settings-group:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.settings-group > h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 26px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--accent);
+}
+.settings-group > h3 > [role=status] {
+  color: var(--text);
+  font-weight: 550;
+}
+.settings-group > .theme-choice {
+  padding-block: 4px;
+  border-bottom: 0;
+}
+.image-cache { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; overflow-wrap: anywhere; }
+.image-cache + .image-cache { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+.image-cache .app-settings-row { flex-wrap: wrap; gap: 6px; }
+.image-cache .app-settings-row .button { margin-inline-start: auto; }
+.settings-group .cache-note { margin: 0; font-size: 13px; line-height: 1.5; }
+.cache-limit, .cache-presets {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+}
+.cache-limit input { min-width: 0; width: 100%; text-align: right; }
+.cache-presets { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.app-settings .cache-presets .button { width: 100%; padding-inline: 2px; font-size: 13px; }
+.cache-presets .button[aria-pressed=true] { color: var(--accent); border-color: var(--accent); }
+.task-alignment-control {
+  display: flex;
+  flex: none;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-raised);
+}
+.task-alignment-control button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+.task-alignment-control button[aria-pressed=true] {
+  background: var(--surface);
+  color: var(--accent);
+}

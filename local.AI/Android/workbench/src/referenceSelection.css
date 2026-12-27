@@ -1,0 +1,58 @@
+.reference-switch {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  touch-action: manipulation;
+}
+.reference-switch > span {
+  display: flex;
+  align-items: center;
+  width: 34px;
+  height: 21px;
+  padding: 3px;
+  border-radius: 15px;
+  background: #3d4656;
+  box-shadow: 0 0 0 1px #ffffff6b, 0 1px 4px #0006;
+}
+.reference-switch > span::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #fff;
+}
+.reference-switch[aria-checked=true] > span { background: var(--accent-fill); }
+.reference-switch[aria-checked=true] > span::before { transform: translateX(13px); }
+html[data-theme=iris] .reference-switch[aria-checked=true] > span::before { background: var(--studio-ink); }
+.reference-thumb > .reference-switch { position: absolute; left: 0; top: 0; height: 38px; }
+.reference-primary {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  color: white;
+  background: #031427cf;
+  font: 600 12px/1.25 system-ui;
+  pointer-events: none;
+}
+:is(.reference-thumb,.reference-card)[data-enabled=false] :is(.reference-image img,.mask-preview-image canvas),
+.ref-album [data-enabled=false] .album-picture img,
+.ref-album .album-pinch-layer [data-enabled=false] canvas,
+.input-filmstrip img[data-enabled=false],
+.layout-sample [data-enabled=false] :is(img,svg) {
+  filter: grayscale(var(--reference-gray,.85)) brightness(calc(1 - var(--reference-gray,.85) * .52));
+}
+.reference-count { font-size: 13px; font-weight: 500; color: var(--muted); }
+.reference-card .reference-title { flex-wrap: wrap; }
+.reference-card .reference-title > span:first-child { min-width: 44px; }
+@media (prefers-reduced-motion: no-preference) {
+  .reference-switch > span { transition: background-color 120ms; }
+  .reference-switch > span::before { transition: transform 130ms var(--motion-standard); }
+  .reference-image img, .ref-album .album-picture img { transition: filter 130ms; }
+}

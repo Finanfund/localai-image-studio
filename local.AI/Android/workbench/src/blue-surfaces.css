@@ -1,0 +1,110 @@
+/* Android sheets and dialogs share the workbench palette. */
+html[data-theme="tide"] :is(.app-settings, .parameter-sheet, .new-project, .media-library-dialog, .lai-media-dialog)::backdrop {
+  background: #020914cf;
+}
+html[data-theme="tide"] .app-settings,
+html[data-theme="tide"] .new-project,
+html[data-theme="tide"] .media-library-dialog,
+html[data-theme="tide"] .parameter-sheet {
+  box-shadow: 0 12px 42px #0006;
+}
+html[data-theme="tide"] .app-settings h2,
+html[data-theme="tide"] .parameter-sheet .panel-heading h2,
+html[data-theme="tide"] .new-project h2 {
+  letter-spacing: 0;
+  font-size: 18px;
+}
+html[data-theme="tide"] .parameter-sheet .panel-heading,
+html[data-theme="tide"] .media-library-heading { background: var(--studio-bar); }
+html[data-theme="tide"] .parameter-sheet .panel-heading button { font-weight: 650; }
+html[data-theme="tide"] .parameter-body,
+html[data-theme="tide"] .app-settings-row { font-variant-numeric: tabular-nums; }
+html[data-theme="tide"] :is(.parameter-panel, .app-settings) .toggle-row input[role="switch"] {
+  background: var(--surface-raised);
+  border-color: var(--studio-control-line);
+}
+html[data-theme="tide"] :is(.parameter-panel, .app-settings) .toggle-row input[role="switch"]:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+html[data-theme="tide"] .toggle-row input[role="switch"]::before { background: var(--text); }
+html[data-theme="tide"] .toggle-row input[role="switch"]:checked::before { background: var(--studio-ink); }
+html[data-theme="tide"] .app-settings form > .button:last-child {
+  color: var(--studio-ink);
+  border-color: transparent;
+  font-weight: 650;
+}
+html[data-theme="tide"] .app-project-picker-row [aria-current] { background: var(--studio-active); }
+html[data-theme="tide"] .service-card { background: var(--surface); border-radius: 18px; }
+html[data-theme="tide"] .service-setting { background: var(--studio-inset); }
+html[data-theme="tide"] .welcome-icon,
+html[data-theme="tide"] .service-symbol {
+  background: var(--studio-active);
+  border: 1px solid var(--studio-active-line);
+}
+html[data-theme="tide"] :is(.service-card, .service-setting) .spinner {
+  border-color: var(--studio-active-line);
+  border-top-color: var(--accent);
+}
+html[data-theme="tide"] :is(.service-card, .welcome, .app-login, .new-project) .primary-button:hover {
+  background: var(--accent);
+}
+
+/* Project and media galleries, including read-only snapshots. */
+html[data-theme="tide"] .lai-gallery .lg-project-links button[aria-current],
+html[data-theme="tide"] .lg-tags li,
+html[data-theme="tide"] .android-share-status {
+  color: var(--studio-emphasis);
+  background: var(--studio-active);
+  border-color: var(--studio-active-line);
+}
+html[data-theme="tide"] .lg-editor input,
+html[data-theme="tide"] .lai-gallery .lg-cover,
+html[data-theme="tide"] .lai-gallery .lg-picture { background: var(--studio-inset); }
+html[data-theme="tide"] .media-library-kind { background: #07111fe6; }
+html[data-theme="tide"] .media-library-kind[data-kind="output"] { background: #123c6ef2; color: var(--text); }
+html[data-theme="tide"] .media-library-add.button { color: var(--accent); }
+html[data-theme="tide"] .review-heading .readonly-tag { background: var(--surface-raised); color: var(--studio-emphasis); }
+html[data-theme="tide"] .review-prompts pre,
+html[data-theme="tide"] .review-module div span { color: var(--muted); }
+html[data-theme="tide"] .job-queue { border-radius: var(--radius); }
+html[data-theme="tide"] .job-queue .queue-preview small { color: var(--muted); }
+html[data-theme="tide"] .job-queue .queue-grip[aria-expanded="true"] { color: var(--accent); }
+html[data-theme="tide"] .job-status:not(.error-text, .weight-fallback) { color: var(--studio-emphasis); }
+
+/* Map the shared preview and mask editor's independent theme to Android. */
+html[data-theme="tide"] dialog.lai-media-dialog,
+html[data-theme="tide"] .lai-media-dialog.lai-mask-editor {
+  --lai-media-bg: var(--surface);
+  --lai-media-surface: var(--studio-inset);
+  --lai-media-border: var(--line);
+  --lai-media-text: var(--text);
+  --lai-media-muted: var(--muted);
+  --lai-media-accent: var(--accent);
+  --mask-chrome: var(--surface-raised);
+  --mask-control-border: var(--studio-control-line);
+}
+html[data-theme="tide"] .lai-mask-editor .lai-media-header { background: var(--studio-bar); }
+html[data-theme="tide"] .lai-media-dialog .lai-media-button:not(.lai-media-primary, .lai-preview-arrow, .lai-media-icon) {
+  background: var(--surface-raised);
+}
+html[data-theme="tide"] .lai-media-dialog .lai-media-button:hover:not(:disabled) { background: var(--studio-active); }
+html[data-theme="tide"] .lai-media-dialog .lai-media-primary,
+html[data-theme="tide"] .lai-media-dialog .lai-media-primary:hover:not(:disabled),
+html[data-theme="tide"] .lai-mask-editor .lai-media-footer .lai-media-primary {
+  background: var(--accent);
+  color: var(--studio-ink);
+}
+html[data-theme="tide"] .lai-media-dialog .lai-media-button[aria-pressed="true"],
+html[data-theme="tide"] .lai-mask-editor .lai-mask-tools .lai-media-button[aria-pressed="true"],
+html[data-theme="tide"] .lai-mask-editor .lai-mask-extra button[aria-pressed="true"],
+html[data-theme="tide"] .lai-mask-editor .lai-mask-more:is([aria-expanded="true"], [data-active="true"]) {
+  background: var(--studio-active);
+  border-color: var(--studio-active-line);
+  color: var(--studio-emphasis);
+}
+html[data-theme="tide"] .lai-mask-editor .lai-mask-range output { color: var(--text); border-color: var(--line); }
+html[data-theme="tide"] .lai-mask-magnifier { outline-color: var(--studio-emphasis); }
+html[data-theme="tide"] .lai-mask-guide,
+html[data-theme="tide"] .lai-mask-lasso { stroke: var(--studio-emphasis); }
+html[data-theme="tide"] .lai-mask-lasso { fill: #52a7ff29; }

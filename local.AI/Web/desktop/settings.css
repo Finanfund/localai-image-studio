@@ -1,0 +1,64 @@
+html[data-theme] dialog:is(.settings-page,.app-project-picker,.app-project-menu)[open] {
+  inset: 0;
+  margin: auto;
+  width: min(640px, 94vw);
+  height: fit-content;
+  max-height: 90dvh;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface, #0d172b);
+  box-shadow: 0 24px 90px #02071299;
+  --page-pad: 24px;
+}
+
+html[data-theme] dialog.settings-page[open] {
+  width: min(1040px, 94vw);
+  height: min(840px, 90dvh);
+}
+
+html[data-theme] .settings-page > header {
+  grid-template-columns: 112px minmax(0, 1fr) 112px;
+  padding: 6px 14px;
+}
+
+.desktop-logout { justify-self: end; }
+.app-settings .page-back:hover,
+.app-project-picker-row .icon-button:hover { background: var(--surface-raised); }
+
+html[data-theme] dialog.app-project-picker[open] {
+  display: block;
+  padding: 0 18px 18px;
+  overflow-y: auto;
+}
+
+.app-project-picker .app-project-picker-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: 10px;
+  background: var(--surface, #0d172b);
+  border-bottom: 1px solid var(--line);
+}
+
+html[data-theme] dialog.app-project-menu[open] {
+  width: min(420px, 94vw);
+  padding: 22px;
+}
+
+@media (min-width: 860px) {
+  html[data-theme] .settings-page:has(#app-settings-title) > form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+  }
+  .settings-page .settings-column {
+    display: grid;
+    align-content: start;
+    min-width: 0;
+    gap: 8px;
+  }
+  .settings-page .settings-column:first-child {
+    padding-right: 22px;
+    border-right: 1px solid var(--line);
+  }
+  .settings-page .settings-column + .settings-column { padding-left: 22px; }
+}

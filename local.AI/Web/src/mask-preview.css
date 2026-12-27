@@ -1,0 +1,35 @@
+.reference-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-column: 1 / -1;
+  gap: 6px;
+}
+.reference-comparison + .reference-fields { grid-column: 1 / -1; }
+.reference-comparison figure { margin: 0; min-width: 0; }
+.reference-comparison figcaption { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.reference-comparison .reference-image img,
+.reference-comparison canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+}
+.mask-preview-slot { position: relative; overflow: hidden; border-radius: 6px; background: #121317; }
+.mask-preview-image { display: block; width: 100%; border: 0; padding: 0; background: transparent; cursor: zoom-in; }
+.mask-preview-image:disabled,
+.mask-preview-image[aria-disabled="true"] { cursor: default; }
+.mask-preview-image:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.mask-preview-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: var(--muted);
+  background: rgb(18 19 23 / 85%);
+  font-size: 12px;
+}
+.mask-preview-error { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.reference-comparison > .lai-preview .lai-media-download { display: none; }

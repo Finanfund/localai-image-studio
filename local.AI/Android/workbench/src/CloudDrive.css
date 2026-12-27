@@ -1,0 +1,175 @@
+.cloud-tools { width: 100%; min-width: 0; }
+.phone-access { display: grid; gap: 12px; justify-items: center; max-width: 310px; margin: 8vh auto 0; padding-inline: 10px; }
+.phone-access strong { font-size: 18px; color: var(--text); }
+.phone-access svg { color: var(--accent); }
+.phone-access p { font-size: 14px; line-height: 1.6; margin: 0 0 6px; }
+.phone-access .primary-button { min-height: 44px; padding: 0 24px; }
+.phone-access .button { border: none; background: none; color: var(--muted); min-height: 40px; }
+.cloud-row.phone-progress { color: var(--muted); font-size: 12px; min-height: 26px; gap: 10px; padding-inline: 10px; }
+.phone-progress progress { accent-color: var(--accent); width: 24%; height: 5px; }
+.phone-progress small { font-size: 11px; white-space: nowrap; }
+.cloud-library .album-tools { padding: 3px 0 0; border-bottom: 1px solid var(--line); }
+.cloud-row {
+  display: flex; gap: 6px; align-items: center; min-width: 0; padding: 0 5px;
+  font-size: 13px; font-variant-numeric: tabular-nums;
+}
+.cloud-row > span { flex: 1; min-width: 0; }
+.cloud-row button, .cloud-sheet button:not(.primary-button) {
+  display: inline-flex; justify-content: center; align-items: center; gap: 6px;
+  color: var(--text); font: 500 13px/1.3 system-ui; background: transparent;
+  border: none; min-height: 38px; padding: 0 5px; white-space: nowrap; border-radius: 9px;
+}
+.cloud-primary { min-height: 42px; }
+.cloud-total { color: var(--muted); text-align: center; white-space: nowrap; font-size: 12px; }
+.cloud-modes { display: inline-flex; flex: none; background: var(--studio-inset,var(--field)); border-radius: 18px; padding: 2px; }
+.cloud-modes button { padding: 0 clamp(8px, 3cqw, 18px); min-height: 31px; border-radius: 16px; }
+.cloud-modes button[aria-pressed=true], .cloud-sheet .cloud-levels button[aria-pressed=true] {
+  background: var(--accent); color: var(--studio-background); font-weight: 650;
+}
+.cloud-row .cloud-action, .cloud-row .cloud-filter[aria-pressed=true], .cloud-row .cloud-icon[aria-pressed=true],
+.cloud-target .button, .cloud-sheet button.cloud-reset, .cloud-sheet .cloud-crumbs button { color: var(--accent); }
+.cloud-action { margin-left: auto; }
+.cloud-refine { gap: 0; min-height: 38px; }
+.cloud-filter { flex: 1 1 40%; min-width: 0; }
+.cloud-refine .cloud-filter { justify-content: flex-start; position: relative; padding-inline: 5px 10px; }
+.cloud-filter > span { overflow: hidden; text-overflow: ellipsis; }
+.cloud-filter::after { position: absolute; content: ""; inset: 12px 6px 12px auto; width: 1px; background: var(--line); }
+.cloud-filter svg:last-child { flex: none; margin-left: -3px; color: var(--muted); }
+.cloud-icon { flex: 0 0 40px; }
+.cloud-target > span { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cloud-row.cloud-target { gap: 5px; }
+.cloud-notice { color: var(--danger, #ffae9e); overflow-wrap: anywhere; }
+.cloud-row button:disabled { opacity: .5; }
+.cloud-sheet {
+  box-sizing: border-box; position: fixed; inset: auto 0 0; margin: 0 auto;
+  color: var(--text); width: min(100%, 520px); max-width: 100%; max-height: min(83dvh, 710px);
+  padding: 9px 18px max(16px, env(safe-area-inset-bottom)); border: none; border-radius: 22px 22px 0 0;
+  background: var(--surface); overscroll-behavior: contain; overflow: hidden;
+}
+.cloud-sheet[open] { display: flex; flex-direction: column; }
+.cloud-sheet::backdrop { background: #0008; }
+.cloud-sheet::before { content: ""; display: block; background: var(--muted); opacity: .6; width: 34px; height: 4px; border-radius: 5px; align-self: center; flex: none; }
+.cloud-sheet-bar { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+.cloud-sheet-bar h2 { flex: 1; font: 650 19px/1.4 system-ui; margin: 0; }
+.cloud-sheet-bar button { min-width: 35px; }
+.cloud-options { overflow-y: auto; min-height: 0; padding: 0 1px; overscroll-behavior: contain; scrollbar-width: thin; }
+.cloud-sheet button.cloud-choice { justify-content: flex-start; display: flex; width: 100%; min-height: 48px; border-radius: 0;
+  border-bottom: 1px solid var(--line); gap: 12px; text-align: left; padding: 6px 0; font-weight: 400; font-size: 15px; }
+.cloud-choice span { white-space: normal; overflow-wrap: anywhere; }
+.cloud-choice i { display: grid; place-items: center; flex: none; width: 18px; height: 18px; border: 1.5px solid var(--muted); border-radius: 5px; box-sizing: border-box; }
+.cloud-choice[aria-pressed=true] i { border-color: var(--accent); background: var(--accent); color: var(--studio-background); }
+.cloud-options small { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cloud-choice small { margin-left: auto; }
+.cloud-sheet .cloud-apply { width: 100%; min-height: 45px; flex: none; margin-top: 14px; font-size: 15px; justify-content: center; }
+.cloud-crumbs { display: flex; justify-content: space-between; gap: 5px; margin-bottom: 4px; }
+.cloud-sheet .cloud-crumbs button { flex: 0 1 auto; padding-inline: 6px; }
+.cloud-crumbs button:last-child { margin-left: auto; }
+.cloud-dates, .cloud-sorts, .cloud-levels { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; }
+.cloud-dates[data-days=true] { grid-template-columns: repeat(5,minmax(0,1fr)); }
+.cloud-sorts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.cloud-levels { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.cloud-sheet :is(.cloud-dates, .cloud-sorts, .cloud-levels) button { background: var(--studio-inset, var(--field)); font-size: 14px; }
+.cloud-sheet .cloud-dates button { min-height: 54px; flex-direction: column; gap: 2px; }
+.cloud-sheet :is(.cloud-dates,.cloud-sorts,.cloud-crumbs) button[aria-pressed=true] {
+  background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent);
+}
+.cloud-sheet h3, .cloud-sheet p { color: var(--muted); font-size: 13px; font-weight: 400; margin: 9px 0; }
+.cloud-sheet button.cloud-merge { margin-top: 8px; border-bottom: none; }
+@container (max-width: 364px) {
+  .cloud-row { padding-inline: 2px; gap: 2px; }
+  .cloud-row button { gap: 4px; padding-inline: 5px; font-size: 12px; }
+  .cloud-row .cloud-modes button { padding-inline: 8px; }
+  .cloud-icon { flex-basis: 35px; }
+  .cloud-primary:has(.cloud-modes + span + button + button, .icon-button) .cloud-total { display: none; }
+  .cloud-primary .cloud-modes + span + button:not(.cloud-action) { margin-left: auto; }
+}
+@container (max-width: 294px) {
+  .cloud-total { display: none; }
+  .cloud-filter svg:first-child { display: none; }
+  .cloud-row .cloud-modes button { padding-inline: 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cloud-row [aria-busy=true] svg { animation: cloud-refresh 1s linear infinite; }
+  .cloud-modes button, .cloud-sheet button { transition: color 120ms, background-color 120ms; }
+  .cloud-sheet { transition: opacity 150ms, transform 175ms cubic-bezier(.2,.8,.2,1); }
+  .cloud-sheet.is-closing { opacity: 0; transform: translateY(10%); }
+  @starting-style { .cloud-sheet[open] { opacity: 0; transform: translateY(13%); } }
+}
+@keyframes cloud-refresh { to { transform: rotate(360deg); } }
+.cloud-primary[data-local] .cloud-modes button { padding-inline: clamp(5px, 2cqw, 14px); }
+@container (max-width: 390px) {
+  .cloud-primary[data-local]:has(.cloud-modes + span + button + button, .icon-button) .cloud-total { display: none; }
+}
+@container (max-width: 345px) {
+  .cloud-primary[data-local] .cloud-total { display: none; }
+  .cloud-primary[data-local] .cloud-modes button { padding-inline: 5px; }
+}
+.cloud-primary[data-people] { min-height: 48px; }
+.cloud-primary[data-people] .cloud-modes { border-radius: 23px; }
+.cloud-primary[data-people] .cloud-modes button {
+  position: relative; min-height: 40px; min-width: 44px; border-radius: 21px;
+  padding-inline: clamp(6px, 2cqw, 16px);
+}
+.cloud-primary[data-people] .cloud-modes button::after { content: ""; position: absolute; inset: -4px 0; }
+.cloud-primary[data-people][data-local] .cloud-modes button { padding-inline: clamp(4px, 1.5cqw, 14px); }
+.cloud-primary[data-people] .cloud-total { overflow: hidden; text-overflow: ellipsis; }
+.cloud-primary[data-people]:has(+ .person-filter) .cloud-total { visibility: hidden; }
+.cloud-row.person-filter > button { min-height: 48px; min-width: 64px; }
+.person-filter > button:first-child { color: var(--accent); gap: 1px; padding-left: 0; }
+.person-filter > span { text-align: center; }
+@container (max-width: 395px) {
+  .cloud-primary[data-people][data-local]:has(.cloud-action) .cloud-total { display: none; }
+  .cloud-primary[data-people][data-local] .cloud-modes button { padding-inline: 4px; }
+}
+@container (max-width: 365px) {
+  .cloud-primary[data-people] { flex-wrap: wrap; }
+  .cloud-primary[data-people] .cloud-modes button { padding-inline: 4px; min-width: 40px; }
+}
+.people-grid { position: relative; overflow-anchor: none; font-variant-numeric: tabular-nums; }
+.people-grid > div { position: absolute; inset-inline: 0; display: grid; }
+.people-grid button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; min-width: 0; padding: 0; border: 0; border-radius: 12px;
+  font: 13px/18px system-ui; color: var(--text); background: none;
+}
+.people-grid button:active .people-avatar { opacity: .75; }
+.people-grid button:focus-visible, .person-filter button:focus-visible,
+.cloud-primary[data-people] .cloud-modes button:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: -2px;
+}
+.people-grid strong { font-weight: 550; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.people-grid small { font-size: 12px; line-height: 15px; color: var(--muted); }
+.people-avatar {
+  position: relative; display: grid; place-items: center; width: min(84%, 122px); aspect-ratio: 1;
+  margin-bottom: 4px; overflow: hidden; border-radius: 50%; background: var(--studio-inset, var(--field)); color: var(--muted);
+}
+.people-avatar img { position: absolute; max-width: none; max-height: none; }
+.people-avatar img[hidden] { display: none; }
+.people-status svg { color: var(--muted); }
+.people-status .button { min-height: 48px; }
+.people-progress { min-height: 26px; color: var(--muted); font-size: 12px; justify-content: center; }
+.tablet-photo-scope { margin: 3px 10px 7px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+@container (min-width: 600px) {
+  .cloud-primary[data-people] .cloud-modes button { min-width: 64px; min-height: 44px; }
+  .cloud-primary[data-people] .cloud-action, .cloud-primary[data-people] ~ .cloud-refine button { min-height: 48px; }
+  .cloud-primary[data-people] ~ .cloud-refine .cloud-icon { flex-basis: 48px; }
+}
+@container (max-width: 330px) {
+  .cloud-primary[data-people]:has(.cloud-action) .cloud-modes { flex: 1 0 100%; }
+  .cloud-primary[data-people]:has(.cloud-action) .cloud-modes button { flex: 1; }
+  .person-filter > span { font-size: 12px; line-height: 1.3; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .people-avatar { transition: opacity 100ms, transform 130ms; }
+  .people-grid button:active .people-avatar { transform: scale(.96); }
+  .people-grid:not([hidden]) > div { animation: people-back 150ms cubic-bezier(.2,0,0,1); }
+  .cloud-library[data-person-detail] .album-clip { animation: people-enter 160ms cubic-bezier(.2,0,0,1); }
+}
+@keyframes people-back {
+  from { opacity: .82; transform: translate3d(-7px,0,0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes people-enter {
+  from { opacity: .8; translate: 10px 0; }
+  to { opacity: 1; translate: 0 0; }
+}

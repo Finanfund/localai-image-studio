@@ -1,0 +1,158 @@
+/* Tide keeps the existing phone and desktop rules. Its sample must also be
+   legible when the surrounding picker belongs to a different palette. */
+.theme-preview[data-palette=tide] {
+  --studio-background:#07101d; --studio-bar:#0d1828; --studio-inset:#101c2d;
+  --surface:#101b2b; --surface-raised:#1b2a3e; --field:#152236;
+  --line:#304156; --studio-control-line:#40536a;
+  --text:#f2f6fe; --muted:#aabbd0; --studio-emphasis:#e7f3ff; --studio-ink:#041426;
+  --studio-active:#16375b; --studio-active-line:#509ff3;
+  --accent:#66b5ff; --accent-fill:#2594ff; --highlight:#509ff3;
+  --ocean:linear-gradient(110deg, #64b4ff, #248aff);
+  --deep:linear-gradient(105deg, #182536, #101a2a);
+}
+
+/* :root outranks desktop.css even if the desktop shell loads last.
+   Keep the same tokens on each miniature, without touching the page theme. */
+html[data-theme=tide][data-palette=pine]:root, .theme-preview[data-palette=pine] {
+  --studio-background:#0d1e1c; --studio-bar:#132824; --studio-inset:#102420;
+  --surface:#182e2a; --surface-raised:#233d36; --field:#112723;
+  --line:#36534a; --studio-control-line:#67887c;
+  --text:#f2faf3; --muted:#b1cfc2; --studio-emphasis:#ffedc7; --studio-ink:#08271c;
+  --studio-active:#3c3422; --studio-active-line:#f2c979;
+  --accent:#83e4be; --accent-fill:#62d3a9; --highlight:#f2c979; --hover:#a4efd0;
+  --success:#a1e5a6; --warning:#ffcf86; --danger:#ffaca0; --danger-surface:#66332e;
+  --ocean:linear-gradient(110deg, #83e4be, #62d3a9);
+  --deep:linear-gradient(105deg, #1d372e, #112723);
+}
+
+html[data-theme=tide][data-palette=copper]:root, .theme-preview[data-palette=copper] {
+  --studio-background:#101927; --studio-bar:#142235; --studio-inset:#121e30;
+  --surface:#1d2c40; --surface-raised:#293c52; --field:#172437;
+  --line:#394f69; --studio-control-line:#728aa4;
+  --text:#f5f6fa; --muted:#b8c8dc; --studio-emphasis:#deefff; --studio-ink:#2e160a;
+  --studio-active:#183d59; --studio-active-line:#8bc8ff;
+  --accent:#ffad77; --accent-fill:#f5995a; --highlight:#8bc8ff; --hover:#ffc79f;
+  --success:#81dfbf; --warning:#ffe296; --danger:#ffabae; --danger-surface:#712e38;
+  --ocean:linear-gradient(105deg, #ffad77, #f5995a);
+  --deep:linear-gradient(105deg, #25364b, #172437);
+}
+
+html[data-theme=tide][data-palette=graphite]:root, .theme-preview[data-palette=graphite] {
+  --studio-background:#17191d; --studio-bar:#1e2025; --studio-inset:#191c21;
+  --surface:#25282f; --surface-raised:#32353d; --field:#1f2228;
+  --line:#444852; --studio-control-line:#7e858f;
+  --text:#f2f4f6; --muted:#bdc3cd; --studio-emphasis:#ffded7; --studio-ink:#062824;
+  --studio-active:#442c2d; --studio-active-line:#ff998e;
+  --accent:#73dfcf; --accent-fill:#52cbb9; --highlight:#ff998e; --hover:#a2f5e4;
+  --success:#a3e698; --warning:#ffda82; --danger:#ffadbe; --danger-surface:#702936;
+  --ocean:#73dfcf;
+  --deep:#1f2228;
+}
+
+html[data-theme=tide][data-palette=wine]:root, .theme-preview[data-palette=wine] {
+  --studio-background:#24161e; --studio-bar:#301e26; --studio-inset:#291a21;
+  --surface:#39232b; --surface-raised:#4a313a; --field:#2e1b24;
+  --line:#5e414b; --studio-control-line:#a07883;
+  --text:#fff4f1; --muted:#d9bcc1; --studio-emphasis:#ffebce; --studio-ink:#330b1c;
+  --studio-active:#4b3323; --studio-active-line:#facd89;
+  --accent:#ff9dba; --accent-fill:#f981a3; --highlight:#facd89; --hover:#ffc3d3;
+  --success:#a4e5bd; --warning:#ffcf96; --danger:#ffac94; --danger-surface:#7d2932;
+  --ocean:linear-gradient(110deg, #ff9dba, #f981a3);
+  --deep:linear-gradient(105deg, #422731, #2e1b24);
+}
+
+/* The phone and desktop sheets also paint some controls with fixed blues.
+   Keep Tide's original rules, including its desktop-specific overrides. */
+html[data-theme=tide][data-palette]:not([data-palette=tide]) { color:var(--text); color-scheme:dark; accent-color:var(--accent); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) .primary-button:not(.generation-stop) {
+  color:var(--studio-ink); border-color:var(--accent); background:var(--ocean);
+}
+html[data-theme=tide][data-palette]:not([data-palette=tide]) .primary-button:enabled:not(.generation-stop):hover { background:var(--hover); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.primary-button.generation-stop,.job-confirm-actions .button.confirm-stop) {
+  color:var(--text); border-color:var(--danger); background:var(--danger-surface);
+}
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.error-text,.branch-failure,.branch-choice [role=alert],.app-error) { color:var(--danger); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) .app-error { border-color:var(--danger); background:var(--danger-surface); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.weight-fallback,.snapshot-warning,.app-header .project-switch .save-state,.route-status[data-state=error]) {
+  color:var(--warning);
+}
+html[data-theme=tide][data-palette]:not([data-palette=tide]) .app-header .project-switch .save-state[data-saved=true] { color:var(--success); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.host-label i.online,.route-status[data-state=online] i) {
+  background:var(--success); box-shadow:0 0 0 2px var(--studio-active);
+}
+
+/* Open prompt modules and active tabs use the selection colour, distinct
+   from the action that submits a job. */
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.reference-album-button,.pm-info,.pm-chip,.pm-card textarea,.pm-preview textarea) {
+  background:var(--deep); border-color:var(--studio-control-line); color:var(--text);
+}
+html[data-theme=tide][data-palette]:not([data-palette=tide]) .pm-chip[data-open=true] {
+  background:var(--highlight); border-color:var(--highlight); color:var(--studio-ink);
+}
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.pm-chip.pm-vacant,.main-marker,.reference-album-button:active) {
+  background:var(--studio-active); border-color:var(--studio-active-line); color:var(--studio-emphasis);
+}
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.pm-card textarea:focus,.pm-card:only-child textarea,.pm-preview textarea:focus) {
+  border-color:var(--accent);
+}
+html[data-theme=tide][data-palette]:not([data-palette=tide]) .pm-chip[data-grabbed]:not(.pm-vacant) { outline-color:var(--accent); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.reference-options[aria-expanded=true] svg,.desk-inspector .reference-thumb .reference-primary) {
+  background:var(--accent); color:var(--studio-ink);
+}
+html[data-theme=tide][data-palette]:not([data-palette=tide]) .reference-switch[aria-checked=true] > span::before { background:var(--studio-ink); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.result-panel .empty-outputs,.result-grid .result-image) {
+  background:var(--studio-inset); border-color:var(--line);
+}
+
+/* Desktop tabs have an underline. Only touch tabs use a filled indicator. */
+@media (max-width:880px) {
+  html[data-theme=tide][data-palette]:not([data-palette=tide]):not([data-desktop]) .app-header :is(.mode-switch,.project-switch,.host-status,.save-state) {
+    border-color:var(--studio-control-line);
+  }
+  html[data-theme=tide][data-palette]:not([data-palette=tide]):not([data-desktop]) .app-header .mode-switch { background:var(--studio-inset); }
+  html[data-theme=tide][data-palette]:not([data-palette=tide]):not([data-desktop]) .app-header .mode-switch button { color:var(--text); }
+  html[data-theme=tide][data-palette]:not([data-palette=tide]):not([data-desktop]) .app-header .mode-switch button[aria-pressed=true] { color:var(--studio-ink); }
+  html[data-theme=tide][data-palette]:not([data-palette=tide]):not([data-desktop]) .app-header .mode-indicator { background:var(--highlight); }
+  html[data-theme=tide][data-palette]:not([data-palette=tide]) .mobile-dock { background:var(--deep); border-color:var(--studio-control-line); }
+  html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.parameter-trigger > span,.app-header .host-status) { color:var(--muted); }
+}
+
+/* Preserve the version border, badge and legend, and never tint the photos. */
+html[data-theme=tide][data-palette]:not([data-palette=tide]) dialog.branch-workspace[open] { color:var(--text); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.branch-frame,.branch-map,.bm-jobs) { color:var(--text); background:var(--studio-background); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.branch-workspace .branch-bar,.bm-quick,.branch-loading) {
+  color:var(--text); background:var(--studio-bar); border-color:var(--line);
+}
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.branch-home,.branch-loading button) { color:var(--accent); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) .branch-empty { color:var(--muted); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) .bm-surface {
+  background-image:radial-gradient(circle,color-mix(in srgb,var(--muted) 14%,transparent) .8px,transparent 1px);
+}
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.bm-group,.bm-root,.bm-quick[data-style=bubble],.bm-size-frame) {
+  color:var(--text); background:var(--surface-raised); border-color:var(--line);
+}
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.bm-prompt-title,.bm-row-actions button,.bm-quick button,.bm-size-frame > div) { color:var(--text); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.bm-size-preview,.bm-photo,.bm-jobs button[data-queue]) {
+  background:var(--studio-inset); color:var(--text);
+}
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.bm-jobs button:not([data-queue]),.bm-quick button[aria-pressed=true],.bm-queue-position) {
+  background:var(--studio-active); color:var(--highlight);
+}
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.bm-quick .bm-delete,.bm-row-actions button:last-child,.bm-size-frame > div svg:last-child) {
+  color:var(--danger);
+}
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.bm-quick .bm-continue,.bm-cue[data-ready=true]) {
+  background:var(--accent); color:var(--studio-ink);
+}
+html[data-theme=tide][data-palette]:not([data-palette=tide]) .bm-quick .bm-continue:active:not(:disabled) { background:var(--hover); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.bm-quick button,.bm-jobs button):active:not(:disabled,[aria-disabled=true]) {
+  background:var(--surface-raised);
+}
+html[data-theme=tide][data-palette]:not([data-palette=tide]) .bm-lines { stroke:var(--muted); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) .bm-lines marker polygon { fill:var(--muted); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) .bm-over-links { stroke:var(--muted); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) .bm-over-links .bm-link-halo { stroke:var(--studio-background); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) :is(.bm-lines,.bm-over-links) use[data-lit=true] { stroke:var(--highlight); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) .bm-cue { color:var(--text); background:var(--studio-inset); box-shadow:0 0 0 1px var(--accent); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) .bm-cue::after { background:var(--highlight); }
+html[data-theme=tide][data-palette]:not([data-palette=tide]) .bm-cue[data-ready=true]::after { background:var(--studio-ink); }

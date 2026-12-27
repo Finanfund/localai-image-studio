@@ -1,0 +1,21 @@
+.app-header .mode-switch {
+  touch-action: pan-y;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.app-header .mode-switch[data-reordering] .mode-indicator { opacity: 0; }
+.app-header .mode-switch[data-reordering] button:not([data-lifted]) {
+  transition: transform 150ms ease-out;
+}
+html[data-theme] .app-header .mode-switch[data-reordering] button[data-lifted] {
+  position: relative;
+  z-index: 3;
+  background: var(--accent);
+  color: var(--studio-ink);
+  border-radius: 20px;
+  box-shadow: 0 5px 12px #0005;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-header .mode-switch[data-reordering] button:not([data-lifted]) { transition: none; }
+}

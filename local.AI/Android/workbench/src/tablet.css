@@ -1,0 +1,125 @@
+/* The APK uses the same controls and DOM at all sizes. Reflow the active
+   project without recreating the editor, its selection or an open sheet. */
+@media (min-width: 600px) {
+  html[data-theme] .app-header:has(.mode-switch) {
+    padding: 8px 18px;
+    grid-template-columns: auto minmax(0, 1fr) 44px;
+    column-gap: 14px;
+    row-gap: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  html[data-theme] .app-header .mode-switch { --tab-step: 74px; }
+  html[data-theme] .app-header .mode-switch button { height: 44px; }
+  html[data-theme] .app-header .settings-button { width: 44px; }
+  html[data-theme] .header-context :is(.project-switch,.gallery-layout-switch) {
+    justify-content: flex-start;
+  }
+  html[data-theme] .header-context .project-list-button { font-size: 16px; }
+  .header-context .project-list-button svg:first-child { display: block; }
+  html[data-theme] .app-header .host-status { justify-content: space-evenly; }
+  html[data-theme] .studio-layout[data-project-entry] {
+    padding: 10px 20px calc(96px + env(safe-area-inset-bottom));
+    gap: 14px;
+    --reference-height: 144px;
+    --result-height: 106px;
+  }
+  html[data-theme] .mobile-dock {
+    left: 18px; right: 18px; bottom: calc(12px + env(safe-area-inset-bottom));
+    max-width: 900px; margin-inline: auto; padding: 7px 9px;
+    grid-template-columns: minmax(0,1fr) minmax(190px,34%);
+  }
+  html[data-theme] .mobile-dock .primary-button { min-height: 50px; }
+  html[data-theme] .mobile-dock .parameter-trigger { padding-inline: 10px; column-gap: 10px; }
+  html[data-theme] .parameter-trigger > span { font-size: 14px; }
+  html[data-theme] .prompt-panel .pm-card textarea { min-height: 108px; }
+  html[data-theme] .reference-list[data-docked]:has(.reference-strip:empty) .reference-album-button {
+    grid-area: 1 / 1 / 2 / -1; font-size: 15px; gap: 9px;
+    background: var(--deep); border-style: dashed;
+  }
+  html[data-theme] .reference-list[data-docked] .reference-strip:empty { display: none; }
+  .android-workspace [data-workspace-page="project"] { container: editor / inline-size; }
+  html[data-theme] dialog.ref-album[open] { max-width: none; margin: 0; }
+  .ref-album .ref-album-order { max-width: 640px; margin-inline: auto; }
+  .parameter-sheet .parameter-panel { width: min(100%, 720px); margin-inline: auto; }
+  html[data-theme] .parameter-sheet .parameter-row { grid-template-columns: 124px minmax(0, 1fr); }
+  .app-project-picker > ul { max-width: 800px; margin-inline: auto; }
+  .lai-gallery[data-density="2"] .lg-photos {
+    --lg-height: clamp(90px, calc((100cqw - var(--row-gaps)) / var(--row-extent)), 118px);
+  }
+}
+
+/* Measure the space after app zoom and split-screen resizing. */
+@container editor (min-width: 850px) {
+  html[data-theme] .studio-layout[data-project-entry] {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    align-items: start; column-gap: 0; max-width: 1480px; margin-inline: auto;
+  }
+  html[data-theme] .studio-layout[data-project-entry] > .studio-center {
+    display: flex; flex-direction: column; gap: 16px; padding-right: 20px;
+  }
+  html[data-theme] .studio-layout[data-project-entry] > .prompt-panel {
+    min-width: 0; border-left: 1px solid var(--line); border-radius: 0; padding-left: 20px;
+  }
+}
+
+/* Keep both scroll hosts mounted while the branch dialog covers Home. */
+@media (orientation: landscape) {
+  @container editor (min-width: 850px) {
+    html[data-theme] .studio-layout[data-touch-home] {
+      height: calc(100dvh / var(--app-scale, 1) - var(--home-top));
+      grid-template-rows: minmax(0, 1fr);
+      padding-block: 0;
+    }
+    html[data-theme] .studio-layout[data-touch-home] > :is(.studio-center,.prompt-panel) {
+      min-height: 0; height: 100%; padding-block: 10px calc(96px + env(safe-area-inset-bottom));
+      overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: none;
+    }
+    html[data-theme] .studio-layout[data-touch-home] > .studio-center > * { flex-shrink: 0; }
+  }
+}
+
+/* Leave the entire editing column visible when the tablet is sideways.
+   Match the studio's 20px gutters, 1480px limit and 1:1.12 split. */
+@media (min-width: 1020px) and (orientation: landscape) {
+  html[data-theme] .studio-layout[data-project-entry] {
+    --reference-height: clamp(158px, 26dvh, 216px);
+  }
+  html[data-theme] .mobile-dock[data-tab-part="project"] {
+    left: max(20px, 50% - 720px); right: auto; width: calc((min(100%, 1480px) - 40px) / 2.12 - 20px);
+    margin-inline: 0; grid-template-columns: minmax(0, 1fr) minmax(138px, 34%);
+  }
+  html[data-theme] .studio-layout[data-project-entry] .pm-card textarea { min-height: 92px; }
+}
+
+@media (min-width: 960px) {
+  html[data-theme] .app-header .mode-switch {
+    /* In one row, the host status takes up to 42% of the available width. */
+    --tab-step: min(74px, (58vw / var(--app-scale, 1) - 240px) / var(--tab-count));
+  }
+  html[data-theme] .app-header:has(.mode-switch) {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 42%) 44px;
+    grid-template-rows: auto;
+  }
+  html[data-theme] .app-header:has(.mode-switch) .host-status {
+    grid-row: 1; grid-column: 3; min-height: 40px;
+    justify-content: space-around;
+  }
+  html[data-theme] .app-header:has(.mode-switch) .settings-button { grid-column: 4; }
+  html[data-theme] .settings-page:has(#app-settings-title) > form {
+    grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0;
+    width: min(100%, 1240px); margin-inline: auto;
+  }
+  .settings-column { display: grid; align-content: start; min-width: 0; gap: 8px; }
+  .settings-column:first-child { padding-right: 22px; border-right: 1px solid var(--line); }
+  .settings-column + .settings-column { padding-left: 22px; }
+  .settings-page .settings-column > .settings-group:first-child { border: 0; padding-top: 0; }
+  html[data-theme] .studio-layout.snapshot-page {
+    display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    padding-inline: 22px; align-items: start; gap: 12px 26px;
+  }
+  .snapshot-page > .reference-panel { grid-column: 1 / -1; order: -2; }
+  html[data-theme] .studio-layout.snapshot-page > .studio-center {
+    display: grid; grid-column: 1; align-content: start;
+  }
+  .snapshot-page > :is(.snapshot-params,.parameter-panel) { grid-column: 2; }
+}

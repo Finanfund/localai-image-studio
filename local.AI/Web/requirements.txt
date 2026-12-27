@@ -1,0 +1,4 @@
+aiohttp>=3.12,<4
+Pillow>=11.3,<14
+pillow-heif>=1,<2
+psutil>=7,<8

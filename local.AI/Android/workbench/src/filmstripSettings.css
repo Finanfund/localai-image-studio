@@ -1,0 +1,66 @@
+html[data-theme] dialog.app-settings.home-layout-editor.film-editor[open] {
+  grid-template-rows: auto auto minmax(0,1fr);
+  background: var(--surface);
+}
+.film-editor > header .button { justify-self: end; }
+.film-editor .film-controls {
+  grid-row: 2; padding: 10px 16px 6px;
+  max-height: min(47dvh, max(120px, 100dvh - 322px));
+  overflow: auto; overscroll-behavior: contain; border-bottom: 1px solid var(--line);
+}
+.film-controls[hidden] { display: none; }
+.film-editor .film-options {
+  display: flex; gap: 14px; align-items: center; margin-bottom: 4px;
+}
+.film-options .layout-choices { flex: 1; }
+.film-editor .film-options .layout-choices button { transition: background 120ms ease-out; }
+.film-editor .film-options .layout-choices button { min-height: 36px; font-size: 15px; }
+.film-editor :is(.film-reset,.film-auto) {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 42px; padding: 0 3px; border: 0; background: transparent; color: var(--accent);
+  font-size: 14px;
+}
+.film-editor .film-auto { color: var(--muted); font-size: 13px; }
+.film-auto > span {
+  width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid var(--muted);
+}
+.film-auto[aria-pressed=true] > span {
+  border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 3px var(--surface);
+}
+.film-editor .film-range {
+  display: grid; grid-template-columns: 5em minmax(0,1fr) 3.6em; align-items: center;
+  gap: 7px; min-height: 46px; font-size: 14px; color: var(--text);
+}
+.film-editor .film-range input {
+  appearance: none; min-width: 0; width: 100%; padding: 0; margin: 0; height: 44px; accent-color: var(--accent);
+  background: transparent; border: none; box-shadow: none; touch-action: pan-y;
+}
+.film-range input::-webkit-slider-runnable-track {
+  height: 5px; border-radius: 4px;
+  background: linear-gradient(to right, var(--accent) var(--filled), var(--studio-active) var(--filled));
+}
+.film-range input::-webkit-slider-thumb {
+  appearance: none; width: 19px; height: 19px; margin-top: -7px;
+  border-radius: 50%; background: #edf5ff; box-shadow: 0 1px 5px #02091399;
+}
+.film-range input:active::-webkit-slider-thumb {
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 19%, transparent);
+}
+.film-range output { color: var(--accent); font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; }
+.film-editor .film-live {
+  grid-row: 3; display: grid; grid-template: minmax(0,1fr) auto / minmax(0,1fr);
+  min-height: 0; overflow: hidden; background: var(--studio-background);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.film-editor .film-scene {
+  position: relative; min-width: 0; height: 100%; min-height: 0;
+  align-items: center; padding: 0; border: none; border-radius: 0; background: transparent;
+}
+.film-scene > svg { display: block; width: 100%; aspect-ratio: 5 / 3; max-height: 100%; }
+.film-scene > span {
+  display: grid; place-items: center; width: 34px; height: 34px; position: absolute;
+  top: 10px; right: 12px; background: #0a182b99; color: white; border-radius: 50%;
+}
+.film-sample {
+  min-width: 0; zoom: calc(1 / var(--app-scale,1)); padding-top: 7px;
+}

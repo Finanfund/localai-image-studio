@@ -1,0 +1,29 @@
+.prompt-modules{color:#e4e5ed;background:#191b21;border:1px solid #2b2d36;border-radius:10px;padding:12px;font:13px/1.45 system-ui,sans-serif;min-width:0}
+.prompt-modules *{box-sizing:border-box}
+.prompt-modules button{font:inherit;color:inherit;background:#242630;border:1px solid #363844;border-radius:5px;padding:5px 9px;cursor:pointer}
+.prompt-modules button:hover:not(:disabled){border-color:#a9a6ff}
+.prompt-modules button:focus-visible,.prompt-modules input:focus-visible,.prompt-modules textarea:focus-visible,.prompt-modules summary:focus-visible{outline:2px solid #a9a6ff;outline-offset:2px}
+.prompt-modules button:disabled{opacity:.4;cursor:default}
+.pm-toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.prompt-modules .pm-primary,.prompt-modules button[aria-pressed=true]:not(.pm-toggle):not(.pm-select){background:#393650;border-color:#7772c5}
+.pm-chips{display:flex;flex-wrap:wrap;gap:7px}
+.pm-chip{display:inline-flex;align-items:stretch;max-width:100%;border:1px solid #373942;border-radius:6px;background:#24262d;color:#a1a3ae}
+.pm-chip[data-enabled=true]{background:#292b3d;border-color:#666395;color:#eeedff}
+.pm-chip[data-open=true]{outline:2px solid #a9a6ff;outline-offset:1px}
+.prompt-modules .pm-chip button{border:0;border-radius:0;background:transparent;padding:4px 7px}
+.prompt-modules .pm-chip .pm-toggle{border-right:1px solid #454653;font-weight:700}
+.prompt-modules .pm-chip .pm-select{min-width:0;overflow-wrap:anywhere;text-align:left}
+.pm-move{display:flex;align-items:center;border-left:1px solid #454653}
+.prompt-modules .pm-move button{padding:3px 5px;font-size:16px}
+.pm-info,.pm-card-label{color:#a5a7b4;font-size:12px}
+.pm-info{margin:10px 0}
+.pm-editors{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:10px 0}
+.pm-editors[data-dual=true]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pm-card{min-width:0;background:#101216;border:1px solid #7772c5;border-radius:7px;padding:10px}
+.prompt-modules input,.prompt-modules textarea{display:block;width:100%;font:inherit;color:#e7e7ef;background:#101216;border:1px solid #363844;border-radius:5px;padding:8px}
+.pm-card input{margin:7px 0}
+.pm-card textarea,.pm-preview textarea{min-height:125px;resize:vertical}
+.pm-empty{grid-column:1/-1;color:#a5a7b4;border:1px dashed #3c3e49;border-radius:6px;padding:12px}
+.pm-preview summary{cursor:pointer;color:#c3c1ff}
+.pm-preview textarea{margin-top:8px}
+@media(max-width:550px){.pm-editors[data-dual=true]{grid-template-columns:minmax(0,1fr)}}

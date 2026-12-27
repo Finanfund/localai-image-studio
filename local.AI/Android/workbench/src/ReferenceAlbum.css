@@ -1,0 +1,60 @@
+dialog.ref-album {
+  width: 100%; max-width: 860px; height: 100%; max-height: 100%;
+  padding: 0; border: 0; background: var(--studio-background); color: var(--text);
+  overflow: hidden; overscroll-behavior: contain;
+}
+.ref-album[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; }
+.ref-album > header { display: flex; align-items: center; gap: 4px; padding: 6px 10px 4px 5px; }
+.ref-album > header h2 { font-size: 18px; margin-right: auto; }
+.ref-album > header button { min-height: 40px; }
+.ref-album > header .button { color: var(--muted); border: none; background: transparent; }
+.ref-album-scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; padding-inline: 4px; }
+.ref-album .album-tools { color: var(--muted); padding: 2px 8px 5px; background: var(--studio-background); }
+.ref-album-order { display: grid; grid-template-columns: 1fr 1fr 1.25fr; width: 100%; gap: 4px; }
+.ref-album-order button {
+  display: grid; align-content: center; justify-items: center; min-height: 44px;
+  padding: 3px 2px; border: 0; border-radius: 8px;
+  background: var(--surface-raised); color: var(--text); font-size: 13px;
+}
+.ref-album-order button[aria-pressed=true] {
+  background: var(--studio-active); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent);
+}
+.ref-album-order small { font-size: 11px; }
+/* A six-column tablet can have larger photos than a two-column phone.
+   Always keep the switch interactive and leave the centre for preview/drag. */
+.ref-album .album-tile { container: reference-tile / size; }
+.ref-album .album-tile .reference-switch {
+  position: absolute; top: 0; left: 0;
+  width: min(46px, 68%); height: min(44px, 48%);
+}
+@container reference-tile (max-width: 92px) or (max-height: 62px) {
+  .ref-album .album-tile .reference-primary {
+    right: 4px; top: 5px; width: 8px; height: 8px; border-radius: 50%; padding: 0;
+    font-size: 0; background: #ffd26e; box-shadow: 0 0 0 1px #fff,0 1px 3px #000a;
+  }
+}
+@container reference-tile (max-width: 70px) or (max-height: 62px) {
+  .ref-album .reference-switch > span {
+    width: min(30px, 55cqw, 64cqh); height: auto; aspect-ratio: 34 / 21; padding: 0;
+  }
+  .ref-album .reference-switch > span::before {
+    width: 44.12%; height: auto; aspect-ratio: 1; margin-left: 8.82%;
+  }
+  .ref-album .reference-switch[aria-checked=true] > span::before { transform: translateX(86.67%); }
+}
+.ref-album-empty { display: grid; justify-items: center; gap: 10px; color: var(--muted); margin: 12vh auto; }
+.ref-album > footer {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center;
+  gap: 9px; border-top: 1px solid var(--line); padding: 9px 12px; background: var(--surface);
+}
+.ref-album > footer [role=status] { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; max-height: 5em; overflow-y: auto; }
+.ref-album > footer .primary-button { min-height: 45px; min-width: 118px; }
+.ref-output-strip { grid-column: 1/-1; display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+.ref-output-strip button { padding: 0; border: 0; background: none; flex: none; }
+.ref-output-strip img { height: 49px; width: auto; display: block; border-radius: 5px; }
+.reference-browse {
+  display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; color: inherit;
+  font: inherit; padding: 0; min-height: 40px; white-space: nowrap;
+}
+.reference-browse svg { color: var(--accent); }
+.single-image-note { display: block; color: var(--muted); font-size: 12px; font-weight: 400; margin-top: 4px; }

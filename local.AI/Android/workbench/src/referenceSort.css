@@ -1,0 +1,23 @@
+.reference-strip .reference-image, .ref-album-scroll .album-picture {
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.ref-sorting { overflow-anchor: none; user-select: none; cursor: grabbing; }
+.ref-sorting .ref-vacant { opacity: 0; }
+.ref-drag-preview {
+  position: fixed;
+  top: 0; left: 0; z-index: 1100;
+  border-radius: 7px;
+  background: var(--studio-inset);
+  outline: 2px solid var(--accent);
+  box-shadow: 0 9px 24px #0009;
+  pointer-events: none;
+  opacity: .84;
+  will-change: transform;
+}
+.ref-drag-preview.ref-cancelling { opacity: .3; outline-color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .ref-sorting :is(.reference-thumb, .album-tile) {
+    transition: transform 155ms cubic-bezier(.2,.8,.25,1);
+  }
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LocalAI</string>
+    <string name="connection_error">无法打开 LocalAI</string>
+    <string name="connection_hint">请启动电脑上的 Local AI 服务，连接 USB 后在电脑上运行 adb reverse tcp:8194 tcp:8194，再点重试。</string>
+    <string name="renderer_error">页面已关闭，请重试。</string>
+    <string name="retry">重试</string>
+    <string name="picker_error">无法打开系统图片选择器。</string>
+    <string name="picker_unreadable">无法读取所选图片。</string>
+    <string name="download_error">无法保存媒体，请重试。</string>
+    <string name="download_permission">允许写入存储后才能保存到相册。</string>
+    <string name="image_saved">图片已保存到相册的 LocalAI 文件夹。</string>
+    <string name="video_saved">视频已保存到相册的 LocalAI 文件夹。</string>
+</resources>

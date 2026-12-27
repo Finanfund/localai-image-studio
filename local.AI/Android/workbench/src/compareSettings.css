@@ -1,0 +1,52 @@
+html[data-theme] dialog.app-settings.compare-editor[open] {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  display: block; margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden;
+  overscroll-behavior: contain; background: var(--studio-background); --sheet-shift: 14px;
+}
+.compare-screen {
+  zoom: calc(1 / var(--app-scale, 1)); height: 100%; width: 100%;
+  display: grid; grid-template: 44px minmax(0,1fr) auto / minmax(0,1fr);
+  color: var(--text); padding-bottom: env(safe-area-inset-bottom);
+}
+.compare-screen > header {
+  display: grid; align-items: center; grid-template-columns: 44px minmax(0,1fr) 54px 44px;
+  background: var(--surface); padding: 0 4px; gap: 2px;
+}
+.compare-screen .layout-choices {
+  display: flex; padding: 2px; gap: 2px; border-radius: 10px; background: var(--studio-background);
+  width: min(100%,200px); justify-self: center;
+}
+.compare-screen .layout-choices button { min-height: 32px; padding: 3px; font-size: 14px; }
+.compare-screen header > button {
+  background: transparent; border: none; height: 44px; min-width: 0; min-height: 0;
+  padding: 0; display: grid; place-items: center; color: var(--text);
+}
+.compare-screen header > .compare-apply { color: var(--accent); font-size: 15px; font-weight: 600; }
+.compare-stage {
+  position: relative; display: grid; place-items: center; min-height: 0; overflow: hidden;
+  background: #070e18; user-select: none;
+}
+.compare-stage > svg:first-child { display: block; width: 100%; max-height: 100%; aspect-ratio: 5 / 3; }
+.compare-stage[data-gesture=hold] > svg:first-child { filter: grayscale(1) contrast(.8); }
+.compare-stage .compare-hint {
+  position: absolute; top: 14px; padding: 6px 12px; border-radius: 20px; background: #101d2fcc;
+  font-size: 13px; color: #d6e5f8; pointer-events: none;
+}
+.compare-stage[data-gesture=move] .compare-hint { visibility: hidden; }
+.compare-stage .compare-hint[data-bottom=true] { top: auto; bottom: 14px; }
+.compare-stage :is(.compare-left,.compare-right) {
+  position: absolute; top: calc(50% - 15px); width: 30px; height: 30px; padding: 5px;
+  background: #0d101680; color: white; border-radius: 50%; pointer-events: none;
+}
+.compare-left { left: 13px; }
+.compare-right { right: 13px; }
+.compare-screen .lai-android-compare-button {
+  width: 44px; padding: 0; touch-action: none; user-select: none; -webkit-touch-callout: none;
+}
+.compare-screen .lai-android-compare-button[data-floating=false] svg {
+  box-sizing: content-box; border-radius: 50%; padding: 4px; background: #ffffff19;
+}
+.compare-stage[data-gesture=move] .lai-android-compare-button {
+  outline: 2px solid var(--accent); outline-offset: -3px;
+}
+.compare-strip { min-width: 0; }

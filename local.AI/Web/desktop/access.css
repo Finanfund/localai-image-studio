@@ -1,0 +1,59 @@
+.desk-access {
+  display:grid;
+  place-items:center;
+  min-height:calc(100dvh / var(--app-scale,1) - 60px);
+  padding:24px 20px 6vh;
+}
+.desk-access section {
+  display:grid;
+  grid-template-columns: .97fr 1.03fr;
+  align-items:stretch;
+  width:min(820px,100%);
+  min-height:380px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 18px 64px #02071230;
+}
+.access-landscape {
+  width:100%; height:100%; min-height:0; min-width:0; object-fit:cover;
+}
+.access-body {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:clamp(28px,4vw,52px);
+  min-width:0;
+}
+.access-host {
+  display:flex; gap:8px; align-items:center; flex-wrap:wrap; color:var(--muted);
+  font-size:13px; line-height:1.4; font-variant-numeric:tabular-nums;
+}
+.access-host[data-online=true] svg {color:var(--accent);}
+.access-body h1 {margin:14px 0 28px; font-weight:640; font-size:27px; line-height:1.35;}
+.access-body p {margin:0; line-height:1.65; font-size:14px;}
+.access-body label {font-size:14px; font-weight:550;}
+.access-body .error-text {margin-top:10px;}
+.access-password {position:relative; margin-top:9px;}
+.access-password input {
+  display:block; width:100%; min-width:0; height:46px;
+  padding:0 46px 0 14px; font-size:16px; background:var(--field);
+  color:var(--text); border:1px solid var(--studio-control-line); border-radius:9px;
+}
+.access-password input:focus {outline:2px solid var(--accent); outline-offset:1px;}
+html[data-desktop] .access-password .desk-icon {position:absolute; top:6px; right:6px; color:var(--muted);}
+.access-body .primary-button {
+  display:flex; justify-content:center; align-items:center; gap:8px;
+  width:100%; min-height:46px; border-radius:9px; margin-top:22px; font-size:16px;
+}
+@media(max-width:720px) {
+  .desk-access {padding:20px 16px;}
+  .desk-access section {max-width:408px; grid-template-columns:1fr; border-radius:16px;}
+  .access-landscape {height:clamp(100px,24dvh,200px); object-position:50% 39%;}
+}
+@media(max-height:540px) {
+  .desk-access section {min-height:0;}
+  .access-body {padding-block:22px;}
+  .access-landscape {max-height:320px;}
+}

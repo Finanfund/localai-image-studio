@@ -1,0 +1,128 @@
+dialog.lai-preview {
+  overscroll-behavior: none;
+  outline: none;
+}
+
+/* The persistent stage carries the desktop flight, including the first
+   thumbnail. Suppress the compact touch viewer's independent frame slide. */
+dialog.lai-preview .lai-preview-frame[data-image-motion] {
+  animation: none;
+}
+
+dialog.lai-preview .lai-preview-frame[data-state="active"] {
+  z-index: 1;
+}
+
+dialog.lai-preview .lai-preview-bed > :is(.scrub-photo, .lai-preview-arrow, .lai-preview-status) {
+  z-index: 3;
+}
+
+dialog.lai-preview.is-closing .lai-preview-bed > .lai-preview-frame[data-state="outgoing"] {
+  visibility: hidden;
+}
+
+dialog.lai-preview .lai-preview-bed {
+  overscroll-behavior: none;
+  overflow: hidden;
+}
+
+dialog.lai-preview:not([data-immersive=true]) .preview-meta {
+  height: auto;
+  min-height: 56px;
+  padding-inline: clamp(10px, 1.25vw, 24px);
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.lai-preview .preview-meta > :not(.preview-dimensions, .preview-input-tools) {
+  flex-shrink: 0;
+}
+
+.lai-preview .viewer-count {
+  padding-inline: 5px 12px;
+  white-space: nowrap;
+  color: var(--text);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+dialog.lai-preview .viewer-close {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  color: var(--text);
+  background: transparent;
+}
+
+dialog.lai-preview .preview-meta a.preview-download {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding-inline: 12px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 13px;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+dialog.lai-preview .preview-meta :is(.preview-participation, .input-options) {
+  gap: 7px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+dialog.lai-preview .preview-meta .preview-input-tools {
+  gap: 12px;
+}
+
+dialog.lai-preview .preview-meta .preview-input-tools .input-options {
+  width: auto;
+  padding-inline: 8px;
+}
+
+dialog.lai-preview .lai-preview-arrow {
+  width: 44px;
+  height: 44px;
+  color: white;
+  background: #171a20b8;
+}
+
+dialog.lai-preview .preview-meta :is(.viewer-close, .preview-download, .preview-snapshot, .preview-trash, .preview-trace):hover,
+dialog.lai-preview .lai-preview-arrow:hover {
+  background-color: color-mix(in srgb, var(--text) 15%, var(--lai-media-surface));
+}
+
+dialog.lai-preview .preview-meta .preview-trash:hover {
+  color: #ff8787;
+}
+
+dialog.lai-preview .input-filmstrip button:hover {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+
+dialog.lai-preview :is(button, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 850px) {
+  dialog.lai-preview .preview-meta .viewer-count,
+  dialog.lai-preview .preview-meta .preview-download span {
+    display: none;
+  }
+  dialog.lai-preview .preview-meta .preview-input-tools .input-options {
+    font-size: 0;
+    gap: 0;
+  }
+  dialog.lai-preview .preview-meta a.preview-download {
+    padding-inline: 0;
+  }
+}

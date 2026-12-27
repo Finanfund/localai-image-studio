@@ -1,0 +1,88 @@
+html[data-theme] dialog.app-settings.recycle-bin[open] {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  border: none; border-radius: 0; margin: 0; padding: 0;
+  display: flex; flex-direction: column; overflow: hidden; overflow-wrap: anywhere;
+  background: var(--surface); color: var(--text);
+  --archive-pad: clamp(12px, 4vw, 26px);
+}
+.recycle-bin > header, .recycle-bin > footer {
+  display: flex; align-items: center; justify-content: space-between; flex: none;
+}
+.recycle-bin > header { padding: 4px; gap: 4px; background: var(--studio-bar); }
+.recycle-bin > header h2 { margin: 0; gap: 8px; flex-wrap: wrap; font-size: 18px; }
+.recycle-bin > header small, .recycle-bin > footer small, .archive-project small {
+  font-size: 12px; color: var(--muted); font-weight: 450; font-variant-numeric: tabular-nums;
+}
+.recycle-bin > footer {
+  gap: 8px; margin-top: auto; padding: 7px var(--archive-pad) calc(7px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+.recycle-bin > footer .button { flex: none; min-height: 42px; }
+.recycle-bin > p { padding: 10px var(--archive-pad); margin: 0; }
+.recycle-bin > p[role="alert"] { overflow-y: auto; }
+.recycle-bin > .button { margin: 12px var(--archive-pad); }
+.recycle-bin .archive-delete { color: var(--danger, #ffc1bc); }
+.archive-views {
+  display: grid; grid-template-columns: 1fr 1fr; flex: none; background: var(--studio-bar);
+  border-bottom: 1px solid var(--line);
+}
+.archive-views button {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 0; border: none; background: transparent;
+  font-size: 15px; font-weight: 550; color: var(--muted);
+}
+.archive-views button[aria-pressed=true] { color: var(--accent); }
+.archive-views button[aria-pressed=true]::after {
+  content: ""; position: absolute; inset: auto 27% -1px; height: 3px;
+  background: currentColor; border-radius: 3px 3px 0 0;
+}
+.archive-album, .archive-projects {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+}
+.archive-album { padding: 0 5px 12px; }
+.archive-filters { padding-inline: var(--archive-pad); }
+.archive-filters .album-tools { padding-inline: 0; }
+.archive-projects { background: var(--studio-background); padding-bottom: 12px; }
+.archive-project { background: var(--surface); }
+.archive-project + .archive-project { margin-top: 8px; }
+.archive-project h3 {
+  display: flex; align-items: center; gap: 8px; padding: 10px var(--archive-pad); margin: 0;
+  font-size: 15px; font-weight: 600; background: var(--surface-raised);
+}
+.archive-project h3 svg { color: var(--accent); flex: none; }
+.archive-project h3 > span, .archive-description strong {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.archive-project h3 small { flex: none; margin-left: auto; }
+.archive-project ul { margin: 0; padding: 0 var(--archive-pad); list-style: none; }
+.archive-entry {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center;
+  gap: 9px; padding-block: 12px;
+}
+.archive-entry + .archive-entry { border-top: 1px solid var(--line); }
+.archive-entry:has(> .archive-photo) { grid-template-columns: auto minmax(0,1fr) auto; }
+.archive-entry .archive-restore {
+  padding-inline: 9px; color: var(--accent); background: transparent;
+  font-size: 13px; font-weight: 550; white-space: nowrap;
+}
+.archive-description { display: grid; grid-template-columns: minmax(0,1fr); gap: 3px; }
+.archive-description strong { font-size: 14px; font-weight: 550; }
+.archive-entry > p { grid-column: 1 / -1; font-size: 12px; margin: 0; }
+.archive-rail { grid-column: 1 / -1; min-width: 0; }
+.archive-rail small { display: block; margin-bottom: 6px; }
+.archive-photos {
+  display: flex; gap: 5px; overflow-x: auto; overscroll-behavior-x: contain;
+  scrollbar-width: none; margin-inline: calc(-1 * var(--archive-pad)); padding-inline: var(--archive-pad);
+}
+.archive-photo {
+  flex: none; width: clamp(68px, 20vw, 88px); aspect-ratio: 1; padding: 0;
+  border-radius: 8px; border: none; overflow: hidden; background: var(--studio-inset);
+}
+.archive-photos .archive-photo { width: clamp(100px, 33vw, 192px); }
+.archive-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.archive-photo:focus-visible { outline-offset: -3px; }
+.archive-empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  color: var(--muted); font-size: 14px; min-height: 140px; flex: 1;
+}

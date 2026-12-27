@@ -1,0 +1,102 @@
+html[data-theme] dialog.app-settings.home-layout-editor.project-layout-editor[open] {
+  grid-template: auto minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr);
+}
+.project-layout-preview {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
+  background: var(--studio-background);
+}
+.project-layout-preview .layout-caption {
+  padding: 6px 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.project-layout-preview .layout-caption .button { min-height: 44px; }
+.project-layout-preview .lai-gallery.project-layout-sample {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 clamp(9px, 3vw, 18px) calc(10px + env(safe-area-inset-bottom));
+}
+/* The editor header rules also match nested card headers. */
+.project-layout-editor .project-layout-sample .lg-version-header {
+  display: flex;
+  padding: 0;
+  border: none;
+}
+.project-layout-sample .lg-photos .lg-picture { position: relative; overflow: clip; }
+.project-layout-sample .lg-picture svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, calc(100% * var(--sample-ratio)));
+  height: max(100%, calc(100% / var(--sample-ratio)));
+}
+.project-layout-more p {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 10px;
+  font-size: 14px;
+}
+.project-layout-more p span { flex: 1; text-align: end; overflow-wrap: anywhere; color: var(--muted); }
+.project-layout-editor .layout-controls {
+  min-height: 0;
+  min-width: 0;
+  max-height: none;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 6px;
+  padding: 6px clamp(10px, 3vw, 20px) calc(14px + env(safe-area-inset-bottom));
+  font-size: 14px;
+}
+.project-layout-editor .layout-controls[hidden] { display: none; }
+.project-layout-editor.expanded .project-layout-preview { grid-area: 2 / 1 / -1 / -1; }
+.project-layout-editor .layout-controls h3 {
+  margin: 4px 0 2px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  color: var(--accent);
+  font-size: 14px;
+}
+.project-layout-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.project-layout-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 3px;
+  color: var(--accent);
+  background: none;
+  border: none;
+  font-size: 13px;
+}
+.project-layout-editor .layout-height, .project-layout-option {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+}
+.project-layout-option .layout-choices { grid-column: 2 / -1; }
+.project-layout-editor .layout-controls .layout-scale-note { color: var(--muted); text-align: left; line-height: 1.45; }
+.project-layout-editor :is(.layout-height, .project-layout-option) > span { font-size: 13px; white-space: nowrap; }
+.project-layout-option .layout-choices button { min-height: 40px; font-size: 13px; padding-inline: 2px; }
+.project-layout-editor .layout-pixels { min-width: 72px; }
+.project-layout-editor .layout-pixels input[type=text] { width: 38px; }
+@media (orientation: landscape) and (min-width: 540px) {
+  html[data-theme] dialog.app-settings.home-layout-editor.project-layout-editor[open] {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(306px, 38%);
+  }
+}
+@media (max-width: 330px) {
+  .project-layout-editor .layout-height, .project-layout-option { grid-template-columns: 4.5em minmax(0, 1fr) auto; }
+  .project-layout-option .layout-choices button { font-size: 12px; }
+}

@@ -1,0 +1,242 @@
+:root {
+  --studio-background: #101116;
+  --surface: #191a22;
+  --surface-raised: #22232d;
+  --field: #20212b;
+  --accent: #bda6ff;
+  --line: #343540;
+  --text: #f5f3ef;
+  --muted: #a9aab8;
+  --radius: 12px;
+  color-scheme: dark;
+}
+body { background: var(--studio-background); }
+/* A translated page must not enlarge Android WebView's layout viewport. */
+html, body, .android-workspace { overflow-x: clip; }
+button, input, select, summary, textarea { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled):active { filter: brightness(1.24); }
+button svg, h2 svg { flex: none; }
+button.route-status {
+  display: inline-flex; align-items: center; gap: 7px; justify-self: end; color: var(--muted);
+  font: 500 13px/1.2 system-ui; white-space: nowrap; padding: 0 5px; min-height: 44px;
+  background: none; border: 0;
+}
+.route-status i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.route-status[data-state="online"] { color: #8de3ab; }
+.route-status[data-state="error"] { color: #f6b28e; }
+.welcome-brand { font-size: 17px; letter-spacing: -.4px; }
+main.welcome, .empty-project {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; min-height: 72dvh; background: none; border: 0; padding: 20px; margin: 0;
+}
+.welcome h1 { font-size: 27px; margin: 0; }
+.welcome p, .empty-project { font-size: 15px; color: var(--muted); }
+.welcome-icon { padding: 18px; border-radius: 20px; background: #282339; color: var(--accent); }
+.welcome .primary-button { width: min(260px, 100%); min-height: 48px; margin-top: 12px; }
+.welcome .quiet { border: 0; background: none; color: var(--muted); min-height: 44px; }
+.panel .panel-heading { border-bottom: 0; min-height: 44px; padding: 2px 12px; gap: 6px; }
+.panel-heading h2, .panel-heading button, .pm-preview summary {
+  display: inline-flex; gap: 8px; align-items: center; font-size: 15px;
+}
+.panel-heading h2 { font-size: 16px; letter-spacing: .1px; font-weight: 650; }
+.panel-heading h2 small { font: 500 13px/1.2 system-ui; color: var(--muted); }
+.panel-heading .button { background: none; border: none; padding: 6px 2px 6px 10px; min-height: 42px; }
+.reference-panel .reference-list { padding: 0 11px 11px; }
+.reference-panel .upload-zone { color: var(--text); font-size: 14px; border: 1px dashed #848395; background: transparent; border-radius: 10px; }
+.reference-panel .upload-zone:only-of-type { min-height: 82px; gap: 7px; }
+.reference-panel .upload-zone:not(:last-child) { min-height: 43px; flex-direction: row; }
+.upload-zone svg { color: var(--accent); }
+.reference-panel .fold-references { margin-right: auto; color: var(--muted); font-size: 13px; gap: 3px; }
+.fold-references[aria-expanded=true] svg { transform: rotate(180deg); }
+.reference-panel .reference-list[hidden] { display: none; }
+.reference-panel .reference-title > .button { min-height: 40px; }
+.reference-panel .reference-resolution { text-wrap: pretty; }
+@media (prefers-reduced-motion: no-preference) {
+  .fold-references svg { transition: transform 170ms var(--motion-standard); }
+}
+.prompt-panel .prompt-modules { border: none; padding: 0 11px; border-radius: inherit; background: transparent; }
+.prompt-modules .panel-heading { padding: 2px 0; min-height: 50px; }
+.prompt-modules .panel-heading .pm-primary { margin-left: auto; border: 1px solid #4a4a59; background: transparent; color: var(--text); font-size: 14px; min-height: 36px; padding: 4px 10px; border-radius: 8px; gap: 5px; }
+.prompt-modules button.pm-more { margin-inline-start: auto; background: none; border: 0; width: 39px; min-height: 44px; justify-content: center; }
+.prompt-modules .pm-more[aria-expanded=true] { color: var(--accent); }
+.prompt-modules [hidden] { display: none; }
+.pm-toolbar button { min-height: 40px; flex: 1 0 auto; }
+.pm-chips { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(143px,100%),1fr)); gap: 8px; margin-top: 2px; }
+.pm-chip {
+  display: flex; min-width: 0; min-height: 42px; align-items: stretch; border-radius: 9px;
+  user-select: none; -webkit-user-select: none; touch-action: pan-y; position: relative;
+}
+.pm-chips .pm-chip[data-open=true] { border-color: var(--accent); outline: 1px solid var(--accent); outline-offset: -1px; }
+.pm-chip[data-enabled=true] .pm-drag-handle { color: var(--accent); }
+.prompt-modules .pm-chip button, .pm-floating button {
+  display: flex; align-items: center; justify-content: center; border: none; background: transparent;
+  padding: 0; font-size: 14px; min-width: 0;
+}
+.prompt-modules .pm-chip .pm-select, .pm-floating .pm-select {
+  display: block; flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-align: start; color: var(--text); font-weight: 540;
+}
+.prompt-modules .pm-chip .pm-drag-handle, .pm-floating .pm-drag-handle { border: none; flex: 0 0 36px; }
+.pm-chip.pm-vacant { background: #262333; border: 1px dashed var(--accent); outline: none; }
+.pm-vacant > * { visibility: hidden; }
+.pm-chip.pm-floating {
+  position: fixed; top: 0; left: 0; z-index: 1000; pointer-events: none; margin: 0;
+  box-shadow: 0 8px 26px #0009; background: #403754; border: 1px solid var(--accent);
+  color: var(--text); will-change: transform; transform-origin: center;
+}
+.pm-floating.pm-cancelling { opacity: .55; }
+.pm-info {
+  position: fixed; z-index: 6; pointer-events: none; left: 50%; bottom: 18px;
+  translate: -50% 0; width: max-content; max-width: 88vw; margin: 0; padding: 9px 13px;
+  background: #34313f; color: var(--text); border: 1px solid #605775; border-radius: 10px;
+  font-size: 13px; line-height: 1.45; overflow-wrap: anywhere;
+}
+.pm-editors .pm-card { padding: 0; background: none; border: 0; }
+.pm-card .pm-card-label { margin: 3px 0 7px; }
+.pm-editors .pm-card input, .pm-editors .pm-card textarea, .pm-preview textarea {
+  font: 15px/1.55 system-ui; border-radius: 9px; color: var(--text); background: var(--field);
+  padding: 11px; border: 1px solid #454654; min-width: 0;
+}
+.pm-editors .pm-card textarea { min-height: 88px; margin-top: 0; scroll-margin: 12px; }
+.prompt-panel textarea {
+  display: block;
+  box-sizing: border-box;
+  field-sizing: content;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  max-height: none;
+  resize: none;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.pm-editors .pm-card input:not([hidden]) { margin-bottom: 6px; }
+.pm-editors .pm-card textarea:focus { border-color: var(--accent); outline-offset: -2px; }
+.pm-preview { border-top: 1px solid var(--line); padding: 0; }
+.pm-preview summary { color: var(--text); min-height: 42px; font-size: 14px; width: 100%; list-style: none; }
+.pm-preview summary small { color: var(--muted); margin-left: auto; font-size: 13px; }
+.pm-preview[open] summary { color: var(--accent); }
+.pm-preview[open] { padding-bottom: 10px; }
+.result-panel .empty-outputs { min-height: 77px; padding: 6px 8px 14px; font-size: 13px; gap: 6px; }
+.result-panel .empty-outputs svg { height: 21px; }
+.result-grid figcaption { pointer-events: none; }
+.result-grid figcaption a { pointer-events: auto; }
+.app-settings .app-settings-row { min-height: 42px; }
+.app-settings-row > span { min-width: 0; }
+.app-settings .app-settings-row select { max-width: 59%; }
+.service-actions .button { flex: 1 0 auto; }
+.app-settings form { gap: 8px; }
+.app-settings form > .button:last-child { width: 100%; margin: 5px 0; background: var(--accent); color: #21182e; font-size: 15px; }
+.app-settings select, .app-settings .button, .app-settings input:not([type=checkbox]), .new-project input, .new-project button { min-height: 42px; }
+.app-settings { padding: 18px; }
+.app-settings h2 { font-size: 19px; }
+.app-settings .app-project-picker-row button { min-height: 44px; }
+.app-settings-row input[role=switch], .parameter-panel input[role=switch] { flex-shrink: 0; }
+.mode-indicator { display: none; }
+@media (max-width:880px) {
+  .app-header {
+    background: var(--studio-background); grid-template-columns: minmax(0,1fr) auto 44px;
+    min-height: 48px; padding: 0 8px; column-gap: 4px; row-gap: 0; border-bottom: 0;
+  }
+  .app-header .mode-switch {
+    /* Leave room for the header action and settings even at 120% app zoom. */
+    --tab-step: clamp(36px, min(13vw, (100vw / var(--app-scale, 1) - 134px) / var(--tab-count)), 58px);
+    display: inline-grid; width: max-content; position: relative; background: none; border: 0; padding: 0; gap: 0;
+    grid-template-columns: repeat(var(--tab-count), max-content);
+  }
+  .app-header .mode-switch button {
+    width: var(--tab-step); background: transparent; border: none; border-radius: 0; padding: 0 2px;
+    color: var(--muted); font-size: 17px; font-weight: 620; height: 47px; position: relative; white-space: nowrap;
+  }
+  .app-header .mode-switch button[aria-pressed=true] { background: transparent; color: var(--text); }
+  /* The active grid track follows reordering and zoom. */
+  .app-header .mode-indicator {
+    display: block; position: absolute; grid-column: var(--tab-column, 1) / span 1;
+    inset-inline: calc((var(--tab-step) - 34px) / 2); bottom: 4px; height: 3px;
+    border-radius: 2px; background: var(--accent); pointer-events: none;
+    transform-origin: left center;
+  }
+  .settings-button.icon-button { width: 44px; min-height: 46px; background: none; border: 0; }
+  .project-switch { grid-column: 1/-1; grid-row: 2; min-width: 0; gap: 0; border-block: 1px solid var(--line); }
+  .app-header .project-switch .button { border: 0; background: none; border-radius: 0; font-size: 16px; font-weight: 600; min-height: 44px; }
+  .project-switch .project-list-button { justify-content: flex-start; max-width: none; padding-inline: 5px; gap: 9px; }
+  .project-switch .project-new { width: 46px; order: 1; }
+  .project-switch .save-state { display: block; font-size: 12px; padding: 0 12px 0 6px; border-right: 1px solid var(--line); }
+  .app-header .host-status { grid-row: 3; padding: 6px 5px; border-radius: 0; background: transparent; font-size: 11px; }
+  .studio-layout { padding: 6px 8px calc(122px + env(safe-area-inset-bottom)); gap: 12px; }
+  .studio-layout.review { padding-bottom: 14px; }
+  .result-panel { scroll-margin-top: 132px; }
+  .mobile-dock {
+    display: grid; grid-template-columns: minmax(0,1fr); padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+    gap: 8px; background: var(--studio-background); backdrop-filter: none; z-index: 4;
+  }
+  .mobile-dock .parameter-trigger {
+    display: flex; gap: 9px; min-height: 43px; border: 1px solid #3d3d4b; border-radius: 10px;
+    align-items: center; padding: 0 13px; color: var(--text); background: var(--field); font: 560 14px/1.3 system-ui;
+  }
+  .parameter-trigger span { flex: 1; padding-left: 13px; border-left: 1px solid #595968; font-size: 14px; font-weight: 450; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: left; }
+  .mobile-dock .primary-button { min-height: 46px; font-weight: 650; font-size: 16px; border-radius: 10px; }
+  .pm-info { bottom: calc(120px + env(safe-area-inset-bottom)); }
+  html.ime-open .pm-info { visibility: hidden; }
+  .parameter-sheet, .app-settings:not(.app-login) {
+    position: fixed; inset: auto 0 0; margin: auto auto 0; width: min(100%, 580px);
+    max-width: 100%; max-height: 91dvh; overflow: auto; overscroll-behavior: contain;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px 18px 0 0; color: var(--text);
+  }
+  .parameter-sheet { padding: 0; scroll-padding-block: 55px 12px; }
+  .parameter-sheet::backdrop { background: #05060bc4; }
+  .parameter-sheet .parameter-panel { border: 0; overflow: visible; max-height: none; }
+  .parameter-sheet .panel-heading { position: sticky; top: 0; z-index: 1; background: var(--surface); padding: 5px 16px; border-bottom: 1px solid var(--line); }
+  .parameter-sheet .panel-heading button { color: var(--accent); }
+  .parameter-sheet .parameter-body { padding: 14px 16px 22px; gap: 11px; }
+  .parameter-panel .parameter-row { grid-template-columns: 85px minmax(0,1fr); font-size: 14px; }
+  .parameter-panel .toggle-row { min-height: 38px; }
+  .parameter-panel :is(select, input:not([type=checkbox]),.icon-button) { min-height: 42px; min-width: 0; }
+  .parameter-panel .seed-field .icon-button { width: 44px; flex-shrink: 0; }
+  .reference-controls .icon-button, .result-grid .icon-button { width: 42px; min-height: 42px; }
+  .reference-controls select, .reference-fields input, .reference-title button { min-height: 40px; }
+  .gallery-view-content .lai-gallery { padding-inline: 10px; }
+  .lai-gallery button { min-height: 40px; }
+  html.ime-open .mobile-dock { visibility: hidden; }
+  html.ime-open:not(:has(dialog:modal)) { scroll-padding-top: 126px; }
+  .app-header .host-status { font-variant-numeric: tabular-nums; }
+  .app-header .host-status > span { flex: none; white-space: nowrap; }
+  .lai-media-dialog.lai-mask-editor .lai-mask-controls {
+    height: clamp(154px, calc(23dvh / var(--app-scale, 1)), 196px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    align-content: start;
+    padding-top: 0;
+    margin-top: 8px;
+    scroll-padding-block: 54px 10px;
+  }
+  .lai-mask-editor .lai-mask-tool-row {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding-block: 4px;
+    background: var(--lai-media-bg);
+  }
+  .reference-panel .reference-list .upload-zone:last-child { flex-direction: column; }
+  .project-switch .save-state[data-saved=false] { color: #edc697; }
+  .app-header { overflow-x: clip; }
+  [data-tab-part][hidden] { display: none; }
+  html[data-paging] [data-incoming] {
+    display: block; position: fixed; left: 0; width: 100%; z-index: 1;
+  }
+  /* A single surface blocks accidental controls during a swipe. Changing
+     inherited pointer-events on thousands of descendants stalls the first frame. */
+  html[data-paging] .android-workspace::after {
+    content: ""; position: fixed; inset: 0; z-index: 5; touch-action: pan-y;
+  }
+  html[data-paging] .mobile-dock[data-tab-part] { display: grid; }
+  html[data-paging] :is([data-workspace-page]:not([hidden]),[data-incoming],[data-tab-part],.mode-indicator) {
+    animation: none; transition: none; will-change: transform; overflow-anchor: none;
+  }
+  .app-header .mode-switch, .app-header .project-switch, .mobile-dock,
+  .android-workspace button, .android-workspace summary { user-select: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pm-sorting .pm-chip { transition: none; }
+}
+

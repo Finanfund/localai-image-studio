@@ -1,0 +1,53 @@
+html:has(.android-workspace > .album-scroll-thumb), .ref-album-scroll, .album-library { scrollbar-width: none; }
+html:has(.android-workspace > .album-scroll-thumb)::-webkit-scrollbar,
+.ref-album-scroll::-webkit-scrollbar,.album-library::-webkit-scrollbar { display: none; }
+html:has(dialog[open]) .android-workspace > .album-scroll-thumb,
+html:has(dialog.lai-preview[open],dialog.preview-input-dialog[open]) dialog:not(.trace-gallery) .album-scroll-thumb { visibility: hidden; }
+.album-scroll-thumb {
+  position: fixed;
+  z-index: 8;
+  top: 0;
+  right: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 42px;
+  height: 52px;
+  opacity: 0;
+  pointer-events: none;
+  touch-action: none;
+  user-select: none;
+}
+.album-scroll-thumb > span {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  width: 14px;
+  height: 42px;
+  margin-right: 11px;
+  border-radius: 10px;
+  background: #444447f5;
+  box-shadow: 0 1px 3px #0003;
+  pointer-events: none;
+}
+.album-scroll-thumb > span::before,.album-scroll-thumb > span::after {
+  content: ""; width: 8px; height: 4px; background: #ededee; border-radius: 1px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.album-scroll-thumb > span::after { transform: rotate(180deg); }
+.album-scroll-thumb[data-visible] { opacity: 1; pointer-events: auto; }
+.album-scroll-thumb[data-caption]::before {
+  content: attr(data-caption); pointer-events: none; position: absolute; right: 38px;
+  padding: 8px 13px; color: var(--text); background: var(--surface-raised);
+  box-shadow: 0 2px 12px #0003; font-size: 14px; font-weight: 600; white-space: nowrap;
+  border: 1px solid var(--line); border-radius: 12px; max-width: 65vw;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.album-scroll-thumb[data-dragging] > span {
+  transform: scale(1.1);
+  background: #353537;
+}
+html[data-paging] .album-scroll-thumb { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .album-scroll-thumb { transition: opacity 220ms; }
+  .album-scroll-thumb[data-visible] { transition-duration: 65ms; }
+  .album-scroll-thumb > span { transition: transform 110ms, background-color 110ms; }
+}

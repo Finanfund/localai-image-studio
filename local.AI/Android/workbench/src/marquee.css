@@ -1,0 +1,17 @@
+.lai-marquee {
+  display:block; min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.lai-marquee > .lai-marquee-text {
+  display:block; width:100%; min-width:0; margin:0; padding:0; overflow:hidden; text-overflow:ellipsis;
+  white-space:nowrap; font:inherit; line-height:inherit; color:inherit;
+}
+.lai-marquee[data-lines="2"] > .lai-marquee-text {
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; white-space:normal; overflow-wrap:anywhere;
+}
+.lai-marquee[data-lines="2"][data-moving] { min-height:2lh; align-content:center; }
+.lai-marquee:is([data-moving],[data-scrubbing]) > .lai-marquee-text {
+  display:block; -webkit-line-clamp:unset; width:max-content; overflow:visible; white-space:nowrap;
+  text-align:left; text-overflow:clip;
+}
+.lai-marquee[data-scrubbing] { overflow-x:auto; scrollbar-width:none; }
+.lai-marquee[data-scrubbing]::-webkit-scrollbar { display:none; }

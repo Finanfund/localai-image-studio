@@ -1,0 +1,21 @@
+.reference-bulk {
+  display: flex;
+  gap: 4px;
+}
+.reference-panel > .reference-bulk {
+  padding-inline: 10px;
+}
+.reference-bulk > button {
+  min-height: 36px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.reference-bulk > button:disabled {
+  color: var(--muted);
+  background: transparent;
+}

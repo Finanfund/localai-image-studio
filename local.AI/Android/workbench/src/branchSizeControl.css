@@ -1,0 +1,50 @@
+.bm-size-control {
+  grid-column:1/-1; min-width:0; padding-bottom:4px;
+}
+.bm-size-preview {
+  display:grid; place-items:center; container-type:size; height:clamp(188px,38dvh,348px);
+  border-radius:14px; overflow:hidden; background:#101a28;
+}
+/* Reserve the largest size throughout the gesture. Fit the same 154:128 image
+   on short screens, keeping the title and toolbar independent of the slider. */
+.bm-size-frame {
+  --bars:0px;
+  width:calc(min(308px, 100cqw - 28px, (100cqh - 28px - var(--bars)) * 154 / 128) * var(--scale));
+  box-sizing:content-box; padding:6px; border-radius:15px; background:#1e2b3a;
+  box-shadow:inset 0 0 0 3px var(--version); color:white; text-align:center;
+}
+.bm-size-frame:has(> span) { --bars:28px; }
+.bm-size-frame:has(> div) { --bars:44px; }
+.bm-size-frame:has(> span):has(> div) { --bars:72px; }
+.bm-size-frame > span {
+  display:block; line-height:28px; font-size:14px; font-weight:550;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.bm-size-frame > svg { display:block; width:100%; aspect-ratio:154/128; border-radius:10px; }
+.bm-size-frame > div {
+  display:flex; align-items:center; justify-content:space-around; height:44px;
+  max-width:150px; margin:auto; color:#d6e4f4;
+}
+.bm-size-frame > div svg:last-child { color:#ffb4ae; }
+.bm-size-readout { display:flex; align-items:center; justify-content:space-between; }
+.bm-size-readout output { color:var(--accent); font-variant-numeric:tabular-nums; font-weight:600; }
+.bm-size-control .bm-size-readout button {
+  display:flex; align-items:center; justify-content:center; gap:6px; padding:0 4px;
+  min-height:44px; color:var(--accent); font-size:14px;
+}
+.bm-size-range { display:flex; align-items:center; gap:12px; color:var(--muted); font-size:14px; }
+.bm-size-control .bm-size-range input {
+  appearance:none; flex:1; min-width:0; width:100%; height:44px; margin:0; padding:0;
+  background:transparent; border:none; box-shadow:none; touch-action:pan-y; accent-color:var(--accent);
+}
+.bm-size-range input::-webkit-slider-runnable-track {
+  height:5px; border-radius:4px;
+  background:linear-gradient(to right,var(--accent) var(--filled),var(--studio-active) var(--filled));
+}
+.bm-size-range input::-webkit-slider-thumb {
+  appearance:none; width:21px; height:21px; margin-top:-8px;
+  border-radius:50%; background:#edf5ff; box-shadow:0 1px 5px #02091399;
+}
+.bm-size-range input:active::-webkit-slider-thumb {
+  box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 19%,transparent);
+}
