@@ -10,6 +10,8 @@
 
 **12 秒分支图实录：** 收起和展开分支，在大图里切换候选，按住与主图对照。
 
+https://github.com/user-attachments/assets/785b10cf-e560-4a5b-bf18-3949a84b39ea
+
 ![展开图片组，沿线追溯每个结果的具体来源](docs/media/branch-expanded.png)
 
 > 截图与录屏使用虚构项目和合成素材，展示真实界面操作。画面中的示意图用于区分分支，不代表模型画质。
